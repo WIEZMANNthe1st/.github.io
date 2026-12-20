@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full-bleed square: phones round the corners themselves. -->
+  <rect width="512" height="512" fill="#6f8f72"/>
+  <circle cx="256" cy="268" r="170" fill="#f4ede3"/>
+  <!-- mat -->
+  <rect x="132" y="372" width="248" height="16" rx="8" fill="#c9764f"/>
+  <!-- seated side-stretch figure -->
+  <g fill="none" stroke="#3f5a44" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M190 360 Q256 336 322 360"/>            <!-- crossed legs -->
+    <path d="M256 344 Q248 284 222 236"/>            <!-- torso bending -->
+    <path d="M226 246 Q262 168 336 176"/>            <!-- arm reaching over -->
+    <path d="M250 306 Q292 320 318 352"/>            <!-- lower arm on knee -->
+  </g>
+  <circle cx="204" cy="206" r="24" fill="#3f5a44"/>
+  <!-- leaf -->
+  <path d="M352 132 C384 120 404 138 400 168 C368 176 350 160 352 132 Z" fill="#c9764f"/>
+</svg>
