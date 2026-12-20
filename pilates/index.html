@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pilates.by.studio</title>
+<title>pilates.de.le.marais</title>
 <meta name="claude:search" content="A clickable mock-up of a social media profile for a fictional pilates studio, built to feel like a phone app. Browse a home feed with stories, open the studio profile, tap posts to like, save, comment and share, and watch full-screen stories and highlights. Warm neutral photos of reformer and mat classes.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <!-- Installable app (used when hosted, e.g. GitHub Pages) -->
@@ -551,7 +551,7 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
       <div class="bio" id="profBio"></div>
       <div class="prof-buttons">
         <button class="btn primary" id="followBtn">Follow</button>
-        <button class="btn" data-chat="pilates.by.studio">Message</button>
+        <button class="btn" data-chat="pilates.de.le.marais">Message</button>
         <button class="btn square" id="suggestBtn" aria-label="Suggested accounts" aria-expanded="false"><svg class="ic md"><use href="#i-add-person"/></svg></button>
       </div>
       <div class="suggested" id="suggested" hidden></div>
@@ -735,7 +735,7 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
  *   "contain" – a square post shown on a blurred background
  */
 const DATA = {
-  home: "pilates.by.studio",           // the main profile (Home tab profile, favorites, etc.)
+  home: "pilates.de.le.marais",           // the main profile (Home tab profile, favorites, etc.)
   storyDuration: 5000,                 // ms per story slide
   startFeed: "following",              // the app opens on this feed: "following", "foryou" or "favorites"
   profiles: {},
@@ -744,10 +744,10 @@ const DATA = {
     stats: { posts: "0", followers: "248", following: "312" },
     bio: "Pilates lover 🌿 · Doucement, toujours",
     // Accounts you follow when the app opens (first two have pages; the rest are invented pilates & beauty accounts).
-    following: ["yasmin.mann", "pilates.by.studio", "studio.flow", "glow.skin.haifa", "reformer.haifa", "the.brow.room",
+    following: ["yasmin.mann", "pilates.de.le.marais", "studio.flow", "glow.skin.haifa", "reformer.haifa", "the.brow.room",
                 "move.with.maya", "skin.ritual.il", "mat.and.breath", "nails.by.rana", "core.club", "clean.beauty.notes",
                 "pilates.girls.il", "self.care.sunday", "claire.pilates.paris", "lashes.by.noura", "stretch.with.dana", "spa.days.nazareth"],
-    followers: ["yasmin.mann", "pilates.by.studio", "lina.khoury", "noa.levi", "dana.cohen", "shira.m", "tal.benami",
+    followers: ["yasmin.mann", "pilates.de.le.marais", "lina.khoury", "noa.levi", "dana.cohen", "shira.m", "tal.benami",
                 "move.with.maya", "maya.moves", "core.daily", "morning.moves", "fit.with.ana"]
   }
 };
@@ -755,7 +755,7 @@ const DATA = {
 /* ---- data/10-accounts.js ---- */
 // Every account that appears anywhere. Accounts without "avatar" get a coloured initial.
 DATA.accounts = {
-  "pilates.by.studio": { avatar: "studio-avatar", location: "Tel Aviv", joined: "March 2021", kind: "Pilates studio", name: "Pilates De Le Marais" },
+  "pilates.de.le.marais": { avatar: "studio-avatar", location: "Tel Aviv", joined: "March 2021", kind: "Pilates studio", name: "Pilates De Le Marais" },
   "yasmin.mann":       { avatar: "yasmin-avatar", verified: true, location: "Haifa", joined: "June 2016", name: "Yasmin Mann" },
   "move.with.maya":    { avatar: "post-5" },
   "studio.flow":       { avatar: "post-2" },
@@ -793,8 +793,8 @@ DATA.accounts = {
 };
 
 /* ---- data/20-pilates-by-studio.js ---- */
-DATA.profiles["pilates.by.studio"] = {
-  user: "pilates.by.studio",
+DATA.profiles["pilates.de.le.marais"] = {
+  user: "pilates.de.le.marais",
   stats: { posts: "127", followers: "12.4K", following: "318" },
   lists: {
     following: ["yasmin.mann", "studio.flow", "core.club", "move.with.maya", "claire.pilates.paris",
@@ -915,7 +915,7 @@ DATA.profiles["yasmin.mann"] = {
   // Tap "followers" / "following" on the profile. Names come from accounts (or the handle).
   lists: {
     following: [
-      "george.haddad", "pilates.by.studio", "reformer.haifa", "glow.skin.haifa", "pilates.on.carmel",
+      "george.haddad", "pilates.de.le.marais", "reformer.haifa", "glow.skin.haifa", "pilates.on.carmel",
       "the.brow.room", "mat.and.breath", "nails.by.rana", "studio.flow", "skin.ritual.il",
       "lashes.by.noura", "pilates.girls.il", "bridal.makeup.lina", "hair.studio.galilee", "stretch.with.dana",
       "clean.beauty.notes", "core.club", "spa.days.nazareth", "henna.and.gold", "core.and.posture",
@@ -924,7 +924,7 @@ DATA.profiles["yasmin.mann"] = {
     followers: [
       "you", "george.haddad", "lina.khoury", "mariam.n", "noa.levi", "dana.cohen", "rana.slim", "karim_h",
       "shira.m", "tal.benami", "rania.m", "elias_khoury88", "noura.s", "layla.h", "samar.a", "rana.haddad",
-      "sara.mansour", "pilates.by.studio"
+      "sara.mansour", "pilates.de.le.marais"
     ]
   },
   highlightTime: "",
@@ -971,7 +971,7 @@ DATA.feed = {
   title: "For you",
   // Oldest slide first, as Instagram plays them.
   stories: [
-    { user: "pilates.by.studio", allHighlights: true },   // plays every highlight
+    { user: "pilates.de.le.marais", allHighlights: true },   // plays every highlight
     { user: "yasmin.mann", slides: [
         { image: "yasmin-story-getting-ready", shape: "full", time: "5h" },
         { image: "yasmin-dress",          shape: "full", time: "3h" },
@@ -983,18 +983,18 @@ DATA.feed = {
     { user: "green.bowl.tlv", slides: [{ image: "post-8", shape: "contain" }] },
     { user: "core.club",      slides: [{ image: "post-6", shape: "contain" }] }
   ],
-  posts: ["yasmin.mann/6", "pilates.by.studio/5", "yasmin.mann/8", "pilates.by.studio/1", "yasmin.mann/3", "pilates.by.studio/8"]
+  posts: ["yasmin.mann/6", "pilates.de.le.marais/5", "yasmin.mann/8", "pilates.de.le.marais/1", "yasmin.mann/3", "pilates.de.le.marais/8"]
 };
 
 // Search page grid (every 4th tile is tall).
 DATA.explore = [
-  "pilates.by.studio/5", "yasmin.mann/6", "pilates.by.studio/2", "yasmin.mann/3",
-  "pilates.by.studio/3", "yasmin.mann/8", "pilates.by.studio/8", "yasmin.mann/1",
-  "pilates.by.studio/7", "yasmin.mann/5", "pilates.by.studio/1", "yasmin.mann/9"
+  "pilates.de.le.marais/5", "yasmin.mann/6", "pilates.de.le.marais/2", "yasmin.mann/3",
+  "pilates.de.le.marais/3", "yasmin.mann/8", "pilates.de.le.marais/8", "yasmin.mann/1",
+  "pilates.de.le.marais/7", "yasmin.mann/5", "pilates.de.le.marais/1", "yasmin.mann/9"
 ];
 
 // Reels tab: these come first, then every other post.
-DATA.reelsFirst = ["pilates.by.studio/5", "yasmin.mann/6", "yasmin.mann/7", "yasmin.mann/8"];
+DATA.reelsFirst = ["pilates.de.le.marais/5", "yasmin.mann/6", "yasmin.mann/7", "yasmin.mann/8"];
 
 /* ---- data/40-social.js ---- */
 DATA.suggested = [
@@ -1010,7 +1010,7 @@ DATA.suggested = [
 DATA.activity = [
   { group: "Today",     user: "move.with.maya",       text: "liked your comment: Merci!", time: "2h", thumb: "post-5" },
   { group: "Today",     user: "claire.pilates.paris", text: "started following you.", time: "3h", follow: true },
-  { group: "This week", user: "pilates.by.studio",    text: "mentioned you in a comment: @you à jeudi! 🌿", time: "2d", thumb: "post-9" },
+  { group: "This week", user: "pilates.de.le.marais",    text: "mentioned you in a comment: @you à jeudi! 🌿", time: "2d", thumb: "post-9" },
   { group: "This week", user: "elodie.mouvement",     text: "liked your story.", time: "3d", thumb: "story-classes" },
   { group: "This week", user: "yasmin.mann",       text: "replied to your story: Merci ma belle 🤍", time: "4d" },
   { group: "This month", user: "studio.flow",         text: "and 12 others liked your post.", time: "2w", thumb: "post-2" }
@@ -1019,7 +1019,7 @@ DATA.activity = [
 // Direct messages. "auto" lines are replies the other side sends after you write.;
 
 DATA.chats = [
-  { user: "pilates.by.studio", active: "Active now", messages: [
+  { user: "pilates.de.le.marais", active: "Active now", messages: [
       ["them", "Bonjour! 🌿 Thanks for following us."],
       ["them", "Want to try a reformer class this week? Your first one is on us."]
     ],
@@ -1045,7 +1045,7 @@ DATA.chats = [
 DATA.shareTo = ["yasmin.mann", "move.with.maya", "studio.flow", "claire.pilates.paris", "elodie.mouvement", "green.bowl.tlv"];
 
 // Chats with unread messages when the app opens.
-DATA.unread = ["pilates.by.studio", "move.with.maya"];
+DATA.unread = ["pilates.de.le.marais", "move.with.maya"];
 </script>
 <script>
 // Runs after the whole page is parsed, so IMAGES (at the end of the file) exist.
@@ -1574,7 +1574,7 @@ function renderFeed() {
     const fav = feedMode === "favorites";
     $("#feedPosts").innerHTML = `<div class="empty-state">${icon(fav ? "star" : "add-person", "big")}
       <b>${fav ? "No favorites yet" : "Nothing here yet"}</b>
-      <span>${fav ? "Add accounts to Favorites from the … menu on a post to see them here first." : "Follow pilates.by.studio or yasmin.mann to see their posts in Following."}</span></div>`;
+      <span>${fav ? "Add accounts to Favorites from the … menu on a post to see them here first." : "Follow pilates.de.le.marais or yasmin.mann to see their posts in Following."}</span></div>`;
     return;
   }
   $("#feedPosts").innerHTML = ids.map((i) => hiddenPosts.has(i)
