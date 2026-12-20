@@ -264,6 +264,149 @@ img { display: block; }
 /* Phones: no double-tap zoom delay; long-press on stories shouldn't pop the image menu. */
 button, .photo-wrap, .tap { touch-action: manipulation; }
 .story-viewer, .photo-wrap { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* =========== more screens & menus =========== */
+.ic.thick { stroke-width: 2.6; }
+.bottom-nav .me.on { outline: 2px solid currentColor; outline-offset: 1px; }
+.has-badge, .has-dot { position: relative; }
+.badge-count { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #ff3040; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.badge-count:empty { display: none; }
+.has-dot::after { content: ""; position: absolute; top: 10px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #ff3040; border: 2px solid #fff; }
+.has-dot.seen::after { display: none; }
+.avatar-img.big { width: 76px; height: 76px; font-size: 30px; }
+.link-btn { color: #0074cc; font-weight: 600; font-size: 14px; margin-top: 6px; }
+
+/* feed switcher */
+#feed .bar-top { position: relative; }
+.menu { position: absolute; top: 46px; left: 10px; z-index: 8; min-width: 190px; background: #fff; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.18); padding: 6px 0; }
+.menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 16px; font-size: 15px; font-weight: 600; text-align: left; }
+.menu button[aria-checked="true"]::after { content: "✓"; color: #0074cc; }
+
+/* action sheets */
+.menu-list { display: flex; flex-direction: column; padding: 4px 0 14px; }
+.menu-list button { display: flex; align-items: center; gap: 14px; padding: 14px 18px; font-size: 15px; text-align: left; }
+.menu-list button .ic { width: 22px; height: 22px; }
+.menu-list button.danger { color: #ed4956; }
+.about { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 20px 24px; text-align: center; }
+.about > b { font-size: 17px; }
+.about p { color: #737373; font-size: 13px; margin: 0 0 8px; }
+.about-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 10px 0; }
+.about-row div { display: flex; flex-direction: column; font-size: 14px; }
+.about-row span { color: #737373; }
+.prof-buttons.wide { width: 100%; padding: 6px 0 0; }
+.toggles { display: flex; flex-direction: column; padding: 6px 0; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; font-size: 15px; }
+.switch { width: 46px; height: 28px; border-radius: 14px; background: #dbdbdb; position: relative; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.toggle-row[aria-checked="true"] .switch { background: #262626; }
+.toggle-row[aria-checked="true"] .switch::after { transform: translateX(18px); }
+.sheet-note { color: #737373; font-size: 13px; padding: 0 18px 18px; margin: 0; }
+#bellBtn.on .ic { fill: currentColor; }
+.hidden-post { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 26px 20px; background: #fafafa; border-block: 1px solid #efefef; font-size: 14px; text-align: center; }
+.hidden-post span { color: #737373; }
+.hidden-post button { color: #0074cc; font-weight: 600; margin-top: 4px; padding: 6px 10px; }
+
+/* suggested accounts */
+#suggestBtn.on { background: #dbdbdb; }
+.suggested { padding: 14px 0 4px; }
+.suggested[hidden] { display: none; }
+.sugg-head { display: flex; justify-content: space-between; padding: 0 14px 10px; font-size: 14px; }
+.sugg-head button { color: #0074cc; font-weight: 600; font-size: 14px; }
+.sugg-row { display: flex; gap: 8px; overflow-x: auto; padding: 0 14px 6px; scroll-snap-type: x mandatory; }
+.sugg-card { position: relative; flex: 0 0 150px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px 12px; border: 1px solid #efefef; border-radius: 8px; font-size: 13px; text-align: center; }
+.sugg-card b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sugg-card span { color: #737373; font-size: 12px; min-height: 30px; }
+.sugg-card .btn { width: 100%; flex: none; }
+.sugg-x { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #737373; }
+
+/* explore & search */
+.search-bar { gap: 8px; padding: 0 12px; }
+.search-box { flex: 1; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 10px; background: #efefef; color: #737373; }
+.search-box input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 16px; color: #000; outline: none; }
+.search-box:focus-within { box-shadow: 0 0 0 2px #0074cc; }
+.cancel-btn { font-size: 15px; font-weight: 600; padding: 8px 2px; }
+.cancel-btn[hidden] { display: none; }
+.explore-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; grid-auto-flow: dense; gap: 1.5px; }
+.explore-grid[hidden], #searchResults[hidden] { display: none; }
+.explore-grid button { position: relative; aspect-ratio: 1 / 1; }
+.explore-grid button.tall { grid-row: span 2; aspect-ratio: auto; }
+.explore-grid img { width: 100%; height: 100%; object-fit: cover; }
+.result { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 14px; text-align: left; font-size: 14px; }
+.result .avatar-img { width: 44px; height: 44px; }
+.result > span:not(.avatar-img):not(.tag-ic) { display: flex; flex-direction: column; min-width: 0; }
+.result small { color: #737373; font-size: 13px; }
+.tag-ic { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #dbdbdb; display: flex !important; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.no-results { color: #737373; text-align: center; padding: 30px 20px; font-size: 14px; }
+
+/* reels */
+.screen.dark { background: #000; color: #fff; }
+.screen.dark .bottom-nav { background: #000; border-top-color: #262626; color: #fff; }
+.reels-top { position: absolute; top: 0; left: 0; right: 0; z-index: 3; height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 16px; font-size: 22px; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.reels-scroll { scroll-snap-type: y mandatory; }
+.reel { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: #000; }
+.reel-media { position: absolute; inset: 0; }
+.reel .photo { width: 100%; height: 100%; object-fit: cover; }
+.reel::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgba(0,0,0,.65)); pointer-events: none; }
+.reel-info { position: absolute; left: 14px; right: 74px; bottom: 16px; z-index: 2; font-size: 14px; }
+.reel-user { display: flex; align-items: center; gap: 10px; }
+.reel-user .who { display: flex; align-items: center; gap: 8px; color: #fff; }
+.reel-user .avatar-img { width: 32px; height: 32px; }
+.reel-follow { border: 1px solid rgba(255,255,255,.8); border-radius: 8px; padding: 4px 10px; color: #fff; font-weight: 600; font-size: 13px; }
+.reel-cap { margin: 8px 0 6px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.reel-cap .tag { color: #fff; font-weight: 600; }
+.reel-audio { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.reel-rail { position: absolute; right: 6px; bottom: 18px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.reel-rail button { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #fff; min-width: 48px; min-height: 44px; justify-content: center; filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
+.reel-rail .ic { width: 28px; height: 28px; }
+.rail-n { font-size: 12px; font-weight: 600; }
+.reel-rail .save.saved .ic { fill: currentColor; }
+
+/* inbox & chat */
+.inbox-title { font-size: 20px; }
+.inbox-search { margin: 4px 14px 10px; }
+.inbox-head { display: flex; justify-content: space-between; padding: 8px 16px; font-size: 16px; }
+.inbox-head span { color: #737373; font-size: 14px; font-weight: 600; }
+.chat-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 16px; text-align: left; font-size: 14px; }
+.chat-row .avatar-img { width: 56px; height: 56px; font-size: 22px; }
+.chat-row > span:not(.avatar-img) { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.chat-row b { font-weight: 400; }
+.chat-row small { color: #737373; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-row.unread b, .chat-row.unread small { font-weight: 700; color: #000; }
+.chat-row .dot { width: 9px; height: 9px; border-radius: 50%; background: #0074cc; flex-shrink: 0; }
+.chat-who { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 15px; }
+.chat-who .avatar-img { width: 34px; height: 34px; }
+.chat-who > span:not(.avatar-img) { display: flex; flex-direction: column; min-width: 0; }
+.chat-who small { color: #737373; font-size: 12px; }
+.chat-body { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 16px; }
+.chat-intro { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 20px 0 26px; font-size: 14px; }
+.chat-intro span { color: #737373; font-size: 13px; }
+.bubble { max-width: 75%; padding: 9px 14px; border-radius: 20px; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.bubble.them { align-self: flex-start; background: #efefef; }
+.bubble.me { align-self: flex-end; background: #3797f0; color: #fff; background: linear-gradient(135deg, #a033ff, #0074cc); }
+.bubble.me .tag { color: #fff; text-decoration: underline; }
+.bubble.typing { display: flex; gap: 4px; padding: 13px 14px; }
+.bubble.typing i { width: 7px; height: 7px; border-radius: 50%; background: #8e8e8e; animation: blink 1.2s infinite; }
+.bubble.typing i:nth-child(2) { animation-delay: .2s; } .bubble.typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 50% { opacity: .3; } }
+.chat-input { display: flex; align-items: center; gap: 4px; margin: 6px 12px 12px; padding: 0 4px 0 16px; border: 1px solid #dbdbdb; border-radius: 24px; flex-shrink: 0; }
+.chat-input:focus-within { border-color: #0074cc; }
+.chat-input input { flex: 1; min-width: 0; height: 44px; border: 0; outline: none; font: inherit; font-size: 16px; background: none; }
+.chat-input .post-btn { padding: 0 10px; }
+.chat-input.typing .post-btn { display: block; }
+.chat-input.typing #chatHeart { display: none; }
+
+/* activity */
+.act-group { font-size: 16px; margin: 14px 16px 6px; }
+.act-row { display: flex; align-items: center; gap: 12px; padding: 8px 16px; font-size: 14px; line-height: 1.35; }
+.act-row .avatar-img { width: 44px; height: 44px; }
+.act-row p { flex: 1; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.act-thumb { width: 44px; height: 44px; object-fit: cover; flex-shrink: 0; }
+.act-follow { flex: none; padding: 0 14px; }
+
+/* your profile */
+#me .prof-avatar .avatar-img { width: 100%; height: 100%; }
+#me .bio div { margin-top: 2px; }
+.chat-row .avatar-img, .result .avatar-img, .chat-who .avatar-img, .act-row .avatar-img { flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -299,6 +442,18 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
   <symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-plus-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.4 6.5 20.4l1-6.3L3 9.7l6.2-.9z"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3.1 3.6M6.6 6.6C4.2 8.2 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-user-x" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7 1.5 0 2.8.4 3.9 1M16 15l5 5M21 15l-5 5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 17"><path d="M2 6a15 15 0 0 1 20 0M5.5 9.5a10 10 0 0 1 13 0M9 13a5 5 0 0 1 6 0"/></symbol>
 </svg>
 
@@ -316,10 +471,15 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
   <!-- Home feed: the screen "before" the profile -->
   <section class="screen" id="feed" aria-label="Home">
     <header class="bar-top">
-      <button class="feed-title"><span id="feedTitle"></span><svg class="ic sm"><use href="#i-chevron"/></svg></button>
+      <button class="feed-title" id="feedSwitch" aria-haspopup="menu" aria-expanded="false"><span id="feedTitle"></span><svg class="ic sm"><use href="#i-chevron"/></svg></button>
       <span class="grow"></span>
-      <button class="icon-btn" aria-label="Notifications"><svg class="ic"><use href="#i-heart"/></svg></button>
-      <button class="icon-btn" aria-label="Messages"><svg class="ic"><use href="#i-messenger"/></svg></button>
+      <button class="icon-btn has-dot" data-go="activity" aria-label="Notifications"><svg class="ic"><use href="#i-heart"/></svg></button>
+      <button class="icon-btn has-badge" data-go="inbox" aria-label="Messages"><svg class="ic"><use href="#i-messenger"/></svg><span class="badge-count" data-unread></span></button>
+      <div class="menu" id="feedMenu" role="menu" hidden>
+        <button role="menuitemradio" data-feed-mode="foryou">For you</button>
+        <button role="menuitemradio" data-feed-mode="following">Following</button>
+        <button role="menuitemradio" data-feed-mode="favorites">Favorites</button>
+      </div>
     </header>
     <div class="scroll">
       <div class="stories" id="feedStories"></div>
@@ -333,8 +493,8 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
     <header class="bar-top">
       <button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
       <span class="grow"><span class="handle"><span data-bind="user"></span><svg class="ic sm"><use href="#i-chevron"/></svg></span></span>
-      <button class="icon-btn" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg></button>
-      <button class="icon-btn" aria-label="More"><svg class="ic solid md"><use href="#i-dots"/></svg></button>
+      <button class="icon-btn" id="bellBtn" data-notify aria-label="Notification settings"><svg class="ic"><use href="#i-bell"/></svg></button>
+      <button class="icon-btn" data-profile-menu aria-label="More options"><svg class="ic solid md"><use href="#i-dots"/></svg></button>
     </header>
     <div class="scroll">
       <div class="prof-head">
@@ -344,9 +504,10 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
       <div class="bio" id="profBio"></div>
       <div class="prof-buttons">
         <button class="btn primary" id="followBtn">Follow</button>
-        <button class="btn">Message</button>
-        <button class="btn square" aria-label="Suggested accounts"><svg class="ic md"><use href="#i-add-person"/></svg></button>
+        <button class="btn" data-chat="pilates.by.studio">Message</button>
+        <button class="btn square" id="suggestBtn" aria-label="Suggested accounts" aria-expanded="false"><svg class="ic md"><use href="#i-add-person"/></svg></button>
       </div>
+      <div class="suggested" id="suggested" hidden></div>
       <div class="followed" id="profFollowed"></div>
       <div class="highlights" id="profHighlights"></div>
       <div class="tabs" role="tablist">
@@ -367,6 +528,81 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
     </header>
     <div class="scroll" id="postsList"></div>
     <nav class="bottom-nav" aria-label="Main"></nav>
+  </section>
+
+  <!-- Explore + search -->
+  <section class="screen" id="explore" aria-label="Search">
+    <header class="bar-top search-bar">
+      <label class="search-box">
+        <svg class="ic md"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="Search" aria-label="Search accounts and tags" autocomplete="off">
+      </label>
+      <button class="cancel-btn" id="searchCancel" hidden>Cancel</button>
+    </header>
+    <div class="scroll">
+      <div id="searchResults" hidden></div>
+      <div class="explore-grid" id="exploreGrid"></div>
+    </div>
+    <nav class="bottom-nav" data-active="explore" aria-label="Main"></nav>
+  </section>
+
+  <!-- Reels -->
+  <section class="screen dark" id="reels" aria-label="Reels">
+    <header class="reels-top"><b>Reels</b><svg class="ic sm"><use href="#i-chevron"/></svg></header>
+    <div class="scroll reels-scroll" id="reelsList"></div>
+    <nav class="bottom-nav" data-active="reels" aria-label="Main"></nav>
+  </section>
+
+  <!-- Inbox -->
+  <section class="screen" id="inbox" aria-label="Messages">
+    <header class="bar-top">
+      <button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <span class="grow"><b class="inbox-title" data-bind="me"></b></span>
+      <button class="icon-btn" id="newMessage" aria-label="New message"><svg class="ic"><use href="#i-edit"/></svg></button>
+    </header>
+    <div class="scroll">
+      <label class="search-box inbox-search"><svg class="ic md"><use href="#i-search"/></svg><input id="inboxSearch" type="search" placeholder="Search" aria-label="Search messages"></label>
+      <div class="inbox-head"><b>Messages</b><span>Requests</span></div>
+      <div id="chatList"></div>
+    </div>
+    <nav class="bottom-nav" data-active="inbox" aria-label="Main"></nav>
+  </section>
+
+  <!-- Chat -->
+  <section class="screen" id="chat" aria-label="Chat">
+    <header class="bar-top bordered">
+      <button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <span class="chat-who" id="chatWho"></span>
+      <button class="icon-btn" data-call aria-label="Voice call"><svg class="ic"><use href="#i-phone"/></svg></button>
+      <button class="icon-btn" data-call aria-label="Video call"><svg class="ic"><use href="#i-video"/></svg></button>
+    </header>
+    <div class="scroll chat-body" id="chatBody" aria-live="polite"></div>
+    <form class="chat-input" id="chatForm">
+      <input type="text" placeholder="Message…" aria-label="Message" autocomplete="off">
+      <button type="button" class="icon-btn" id="chatHeart" aria-label="Send a heart"><svg class="ic"><use href="#i-heart"/></svg></button>
+      <button type="submit" class="post-btn">Send</button>
+    </form>
+  </section>
+
+  <!-- Activity -->
+  <section class="screen" id="activity" aria-label="Notifications">
+    <header class="bar-top bordered">
+      <button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <span class="grow"><b class="inbox-title">Notifications</b></span>
+      <span style="width:44px"></span>
+    </header>
+    <div class="scroll" id="activityList"></div>
+  </section>
+
+  <!-- Your profile -->
+  <section class="screen" id="me" aria-label="Your profile">
+    <header class="bar-top">
+      <span class="grow" style="justify-content:flex-start;padding-left:10px"><span class="handle" style="margin:0"><svg class="ic sm"><use href="#i-lock"/></svg><span data-bind="me"></span><svg class="ic sm"><use href="#i-chevron"/></svg></span></span>
+      <button class="icon-btn" data-create aria-label="Create"><svg class="ic"><use href="#i-plus-square"/></svg></button>
+      <button class="icon-btn" data-settings aria-label="Settings"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </header>
+    <div class="scroll" id="meBody"></div>
+    <nav class="bottom-nav" data-active="me" aria-label="Main"></nav>
   </section>
 
   <!-- Story viewer -->
@@ -414,7 +650,7 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
  *   "round"   – a small highlight cover shown as a circle
  */
 const DATA = {
-  me: { user: "you", avatar: "post-7" },
+  me: { user: "you", handle: "your.account", name: "You", avatar: "post-7" },
 
   accounts: {
     "pilates.by.studio": { avatar: "studio-avatar", location: "Tel Aviv" },
@@ -550,7 +786,50 @@ const DATA = {
     posts: [4, 0, 7]
   },
 
-  storyDuration: 5000
+  storyDuration: 5000,
+
+  // Accounts shown under the profile's "suggested" button.
+  suggested: [
+    { user: "claire.pilates.paris", note: "Followed by studio.flow" },
+    { user: "elodie.mouvement",     note: "Suggested for you" },
+    { user: "move.with.maya",       note: "Followed by yasmin.mansour" },
+    { user: "camille.reformer",     note: "New to Instagram" },
+    { user: "core.club",            note: "Popular" }
+  ],
+
+  // Activity / notifications screen.
+  activity: [
+    { group: "Today",     user: "move.with.maya",       text: "liked your comment: Merci!", time: "2h", thumb: "post-5" },
+    { group: "Today",     user: "claire.pilates.paris", text: "started following you.", time: "3h", follow: true },
+    { group: "This week", user: "pilates.by.studio",    text: "mentioned you in a comment: @you à jeudi! 🌿", time: "2d", thumb: "post-9" },
+    { group: "This week", user: "elodie.mouvement",     text: "liked your story.", time: "3d", thumb: "story-classes" },
+    { group: "This week", user: "yasmin.mansour",       text: "replied to your story: Merci ma belle 🤍", time: "4d" },
+    { group: "This month", user: "studio.flow",         text: "and 12 others liked your post.", time: "2w", thumb: "post-2" }
+  ],
+
+  // Direct messages. "auto" lines are replies the other side sends after you write.
+  chats: [
+    { user: "pilates.by.studio", active: "Active now", messages: [
+        ["them", "Bonjour! 🌿 Thanks for following us."],
+        ["them", "Want to try a reformer class this week? Your first one is on us."]
+      ],
+      auto: ["Parfait! See you on the mat 🤍", "We have spots on Thursday 18:00 and Saturday 09:00 — which works?", "Merci! I'll save you a reformer by the window ☀️", "À bientôt! 🌿"] },
+    { user: "yasmin.mansour", active: "Active 5m ago", messages: [
+        ["them", "One week to go!! 💍"],
+        ["me", "Mabrouk!! So excited for you 🤍"],
+        ["them", "Merci ma belle, see you in I'billin ✨"]
+      ],
+      auto: ["Can't wait to see you there 🥂", "Don't forget the dress code: burgundy & gold!", "😍😍"] },
+    { user: "move.with.maya", active: "Active 1h ago", messages: [
+        ["them", "Are you coming to the sunrise session?"]
+      ],
+      auto: ["Yay! Bring a light jacket, it's chilly by the sea 🌅", "C'est parti!"] },
+    { user: "studio.flow", active: "Active yesterday", messages: [
+        ["me", "Loved the Saturday class"],
+        ["them", "Thank you!! Same time next week? 💪"]
+      ],
+      auto: ["Perfect, see you then!"] }
+  ]
 };
 </script>
 <script>
@@ -626,7 +905,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ${avatar(profile.user)}
             <span>${esc(profile.user)}${sub ? `<small>${sub}</small>` : ""}</span>
           </button>
-          <button class="icon-btn" aria-label="More">${icon("dots", "solid md")}</button>
+          <button class="icon-btn" data-post-menu aria-label="More options">${icon("dots", "solid md")}</button>
         </div>
         <div class="photo-wrap">
           <img class="photo" src="${img(p.image)}" alt="Post ${i + 1}">
@@ -661,6 +940,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const like = $(".like", el), save = $(".save", el);
       like.classList.toggle("liked", liked.has(i)); like.setAttribute("aria-pressed", liked.has(i));
       save.classList.toggle("saved", saved.has(i)); save.setAttribute("aria-pressed", saved.has(i));
+      const n = $("[data-like-n]", el);
+      if (n) { const p = posts[i]; n.textContent = fmt(p.likes + (liked.has(i) && !p.likedByMe ? 1 : 0) - (!liked.has(i) && p.likedByMe ? 1 : 0)); return; }
       $(".count", el).innerHTML = likesHTML(i);
       $(".more", el).textContent = `View all ${fmt(posts[i].commentCount)} comments`;
       $(".previews", el).innerHTML = previewCommentsHTML(i);
@@ -690,17 +971,18 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ================= rendering ================= */
   function renderBottomNavs() {
     $$(".bottom-nav").forEach((nav) => {
-      const home = nav.dataset.active === "home";
+      const a = nav.dataset.active;
+      const cur = (k) => (a === k ? ' aria-current="page"' : "");
       nav.innerHTML = `
-        <button class="icon-btn" data-home aria-label="Home"${home ? ' aria-current="page"' : ""}>${icon("home", home ? "solid" : "")}</button>
-        <button class="icon-btn" aria-label="Reels">${icon("reels")}</button>
-        <button class="icon-btn" aria-label="Messages">${icon("send")}</button>
-        <button class="icon-btn" aria-label="Search">${icon("search")}</button>
-        <button class="icon-btn" aria-label="Your profile">${avatar(ME, "me")}</button>`;
+        <button class="icon-btn" data-home aria-label="Home"${cur("home")}>${icon("home", a === "home" ? "solid" : "")}</button>
+        <button class="icon-btn" data-go="reels" aria-label="Reels"${cur("reels")}>${icon("reels", a === "reels" ? "thick" : "")}</button>
+        <button class="icon-btn has-badge" data-go="inbox" aria-label="Messages"${cur("inbox")}>${icon("send", a === "inbox" ? "thick" : "")}<span class="badge-count" data-unread></span></button>
+        <button class="icon-btn" data-go="explore" aria-label="Search"${cur("explore")}>${icon("search", a === "explore" ? "thick" : "")}</button>
+        <button class="icon-btn" data-go="me" aria-label="Your profile"${cur("me")}>${avatar(ME, "me" + (a === "me" ? " on" : ""))}</button>`;
     });
   }
 
-  function renderFeed() {
+  let renderFeed = function () {
     $("#feedTitle").textContent = feed.title;
     $("#feedStories").innerHTML =
       `<button class="story-item your-story" aria-label="Your story"><span class="ring none">${avatar(ME)}<span class="plus">+</span></span><span class="name">Your story</span></button>` +
@@ -796,11 +1078,31 @@ document.addEventListener("DOMContentLoaded", () => {
       panel.style.transform = "";
       setTimeout(() => (kind === "comments" ? $(".sheet-input input", root) : $(".sheet-close", root)).focus({ preventScroll: true }), 50);
     }
-    function close() { root.classList.remove("open"); kind = null; }
+    function close() { root.classList.remove("open"); kind = null; custom = null; }
+
+    // Any other sheet: title, body HTML, and a handler for clicks on [data-act] buttons.
+    let custom = null;
+    function openCustom(title, body, onAct, foot = "") {
+      kind = "custom"; custom = onAct;
+      $(".sheet-title", root).textContent = title;
+      $(".sheet-body", root).innerHTML = body;
+      $(".sheet-foot", root).innerHTML = foot;
+      nav.push({ screen: "sheet" });
+      root.classList.add("open");
+      panel.style.transform = "";
+      setTimeout(() => $(".sheet-close", root).focus({ preventScroll: true }), 50);
+    }
+    // A list of actions, like Instagram's "..." menus.
+    function menu(title, items) {
+      const body = `<div class="menu-list">${items.map((it, k) => `
+        <button data-act="${k}" class="${it.danger ? "danger" : ""}">${it.icon ? icon(it.icon) : ""}<span>${esc(it.label)}</span></button>`).join("")}</div>`;
+      openCustom(title, body, (k) => items[+k].run());
+    }
 
     root.addEventListener("click", (e) => {
       if (e.target === root) nav.back();
       const t = e.target.closest("button"); if (!t) return;
+      if (kind === "custom" && t.dataset.act != null) return custom(t.dataset.act, t);
       if (t.matches(".sheet-close")) nav.back();
       if (t.matches(".emoji")) { const inp = $(".sheet-input input", root); inp.value += t.textContent; inp.focus(); }
       if (t.matches(".c-like")) {
@@ -833,7 +1135,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (d > 110) nav.back(); else panel.style.transform = "";
     });
 
-    return { open, close, get isOpen() { return root.classList.contains("open"); } };
+    return { open, close, openCustom, menu, get isOpen() { return root.classList.contains("open"); }, get kind() { return kind; } };
   })();
 
   /* ================= navigation (with real browser history) ================= */
@@ -857,6 +1159,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (postIndex != null) sc.scrollTop = $("#post-" + postIndex).offsetTop - sc.offsetTop;
       else if (dir === "back" && this.scroll[name] != null) sc.scrollTop = this.scroll[name];
       else if (dir === "fwd") sc.scrollTop = 0;
+      if (onShow[name]) onShow[name](dir);
     },
     go(name, postIndex) {
       if (name === this.current && postIndex == null) return;
@@ -984,6 +1287,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $(".reply", root).addEventListener("submit", (e) => {
       e.preventDefault();
       if (!input.value.trim()) return;
+      window.dispatchEvent(new CustomEvent("story-reply", { detail: { user: $(".user", root).textContent, text: input.value.trim() } }));
       input.value = ""; input.blur();
       toast("Message sent");
     });
@@ -1001,6 +1305,259 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const allHighlightSlides = () => profile.highlights.flatMap((h) => highlightStory(h.title));
 
+  /* ================= more screens & menus ================= */
+  const onShow = {};                       // screen name -> refresh function
+  let isFollowing = false;
+  const favorites = new Set();             // accounts added to Favorites
+  const hidden = new Set();                // posts marked "Not interested"
+  let feedMode = "foryou";
+  const notify = { posts: false, stories: false, reels: false, live: false };
+
+  function setFollowing(on) {
+    isFollowing = on;
+    const b = $("#followBtn");
+    b.classList.toggle("primary", !on);
+    b.innerHTML = on ? `Following ${icon("chevron", "sm")}` : "Follow";
+    if (feedMode !== "foryou") renderFeed();
+  }
+
+  /* ---------- feed switcher (For you / Following / Favorites) ---------- */
+  const feedMenu = $("#feedMenu"), feedSwitch = $("#feedSwitch");
+  function toggleFeedMenu(open = feedMenu.hidden) {
+    feedMenu.hidden = !open;
+    feedSwitch.setAttribute("aria-expanded", open);
+    $$("[data-feed-mode]", feedMenu).forEach((b) => b.setAttribute("aria-checked", b.dataset.feedMode === feedMode));
+    if (open) $(`[data-feed-mode="${feedMode}"]`, feedMenu).focus();
+  }
+  const FEED_TITLES = { foryou: "For you", following: "Following", favorites: "Favorites" };
+  const baseRenderFeed = renderFeed;
+  renderFeed = function () {
+    baseRenderFeed();
+    $("#feedTitle").textContent = FEED_TITLES[feedMode];
+    $$("#feedPosts .post").forEach((el) => { if (hidden.has(+el.dataset.post)) hidePostEl(el); });
+    const allowed = feedMode === "foryou" || (feedMode === "following" && isFollowing) || (feedMode === "favorites" && favorites.has(profile.user));
+    if (!allowed) {
+      $("#feedPosts").innerHTML = `<div class="empty-state">${icon(feedMode === "favorites" ? "star" : "add-person", "big")}
+        <b>${feedMode === "favorites" ? "No favorites yet" : "Nothing here yet"}</b>
+        <span>${feedMode === "favorites" ? "Add accounts to Favorites from the … menu on a post to see them here first." : "Follow pilates.by.studio to see its posts in Following."}</span></div>`;
+    }
+  };
+
+  /* ---------- post "…" menu ---------- */
+  // Close the open sheet, then open another (waits for the back step to finish).
+  function thenSheet(fn) { nav.back(); setTimeout(fn, 80); }
+  function hidePostEl(el) {
+    const i = el.dataset.post;
+    el.innerHTML = `<div class="hidden-post"><b>Post hidden</b><span>We'll show you fewer posts like this.</span><button data-unhide="${i}">Undo</button></div>`;
+  }
+  function postMenu(i, el) {
+    const fav = favorites.has(profile.user);
+    const inFeed = !!el.closest("#feedPosts");
+    sheet.menu("", [
+      { icon: "star", label: fav ? "Remove from favorites" : "Add to favorites", run: () => { fav ? favorites.delete(profile.user) : favorites.add(profile.user); nav.back(); toast(fav ? "Removed from favorites" : `${profile.user} added to favorites`); if (feedMode === "favorites") renderFeed(); } },
+      { icon: "user-x", label: isFollowing ? "Unfollow" : "Follow", run: () => { setFollowing(!isFollowing); nav.back(); toast(isFollowing ? `You're now following ${profile.user}` : `Unfollowed ${profile.user}`); } },
+      { icon: "link", label: "Copy link", run: () => { nav.back(); toast("Link copied to clipboard"); } },
+      { icon: "send", label: "Share to…", run: () => { thenSheet(() => sheet.open("share", i)); } },
+      { icon: "info", label: "About this account", run: () => { thenSheet(aboutAccount); } },
+      ...(inFeed ? [{ icon: "eye-off", label: "Not interested", run: () => { hidden.add(i); nav.back(); $$(`#feedPosts .post[data-post="${i}"]`).forEach(hidePostEl); } }] : []),
+      { icon: "flag", label: "Report", danger: true, run: () => { nav.back(); toast("Thanks for letting us know"); } }
+    ]);
+  }
+  function aboutAccount() {
+    sheet.openCustom("About this account", `
+      <div class="about">${avatar(profile.user, "big")}<b>${esc(profile.user)}</b>
+        <p>To help keep our community authentic, we show information about accounts on Instagram.</p>
+        <div class="about-row">${icon("info")}<div><b>Date joined</b><span>March 2021</span></div></div>
+        <div class="about-row">${icon("home")}<div><b>Account based in</b><span>${esc(DATA.accounts[profile.user].location || "—")}</span></div></div>
+      </div>`, () => {});
+  }
+
+  /* ---------- profile "…" menu, bell, suggested ---------- */
+  function profileMenu() {
+    sheet.menu("", [
+      { icon: "info", label: "About this account", run: () => { thenSheet(aboutAccount); } },
+      { icon: "link", label: "Copy profile URL", run: () => { nav.back(); toast("Profile link copied"); } },
+      { icon: "send", label: "Share this profile", run: () => { thenSheet(() => sheet.open("share", null)); } },
+      { icon: "star", label: favorites.has(profile.user) ? "Remove from favorites" : "Add to favorites", run: () => { favorites.has(profile.user) ? favorites.delete(profile.user) : favorites.add(profile.user); nav.back(); toast(favorites.has(profile.user) ? "Added to favorites" : "Removed from favorites"); } },
+      { icon: "eye-off", label: "Restrict", run: () => { nav.back(); toast(`${profile.user} is restricted`); } },
+      { icon: "user-x", label: "Block", danger: true, run: () => { nav.back(); toast("Blocking isn't available in this demo"); } },
+      { icon: "flag", label: "Report", danger: true, run: () => { nav.back(); toast("Thanks for letting us know"); } }
+    ]);
+  }
+  function notifySheet() {
+    const rows = [["posts", "Posts"], ["stories", "Stories"], ["reels", "Reels"], ["live", "Live videos"]];
+    const body = `<div class="toggles">${rows.map(([k, label]) => `
+      <button class="toggle-row" data-act="${k}" role="switch" aria-checked="${notify[k]}"><span>${label}</span><span class="switch"></span></button>`).join("")}</div>
+      <p class="sheet-note">Get notified when ${esc(profile.user)} shares new content.</p>`;
+    sheet.openCustom("Notifications", body, (k, btn) => {
+      notify[k] = !notify[k];
+      btn.setAttribute("aria-checked", notify[k]);
+      $("#bellBtn").classList.toggle("on", Object.values(notify).some(Boolean));
+    });
+  }
+  function renderSuggested() {
+    $("#suggested").innerHTML = `<div class="sugg-head"><b>Suggested for you</b><button data-hide-sugg>See all</button></div>
+      <div class="sugg-row">${DATA.suggested.map((s) => `
+        <div class="sugg-card" data-user="${esc(s.user)}">
+          <button class="sugg-x" data-remove-sugg aria-label="Dismiss ${esc(s.user)}">${icon("close", "xs")}</button>
+          ${avatar(s.user, "big")}<b>${esc(s.user)}</b><span>${esc(s.note)}</span>
+          <button class="btn primary sugg-follow" data-sugg-follow>Follow</button>
+        </div>`).join("")}</div>`;
+  }
+
+  /* ---------- Explore & search ---------- */
+  function renderExplore() {
+    const order = [4, 1, 2, 7, 0, 6, 8, 3, 5];
+    $("#exploreGrid").innerHTML = order.map((i, k) => `
+      <button data-open-post="${i}" class="${k % 3 === 0 ? "tall" : ""}" aria-label="Open post ${i + 1}"><img src="${img(posts[i].image)}" alt="">${posts[i].badge === "reel" ? icon("reel", "badge") : ""}</button>`).join("");
+  }
+  function runSearch(q) {
+    q = q.trim().toLowerCase().replace(/^@/, "");
+    const res = $("#searchResults");
+    $("#searchCancel").hidden = !q && document.activeElement !== $("#searchInput");
+    res.hidden = !q; $("#exploreGrid").hidden = !!q;
+    if (!q) return;
+    const users = Object.keys(DATA.accounts).filter((u) => u.includes(q)).slice(0, 12);
+    const tags = [...new Set(posts.flatMap((p) => p.caption.match(/#[\w\u00C0-\uFFFF]+/g) || []))].filter((h) => h.toLowerCase().includes(q)).slice(0, 5);
+    res.innerHTML = (users.length || tags.length) ? users.map((u) => `
+      <button class="result" data-open-user="${esc(u)}">${avatar(u)}<span><b>${esc(u)}</b><small>${u === profile.user ? "Pilates studio · 12.4K followers" : (DATA.accounts[u].avatar ? "Followed by studio.flow" : "Suggested for you")}</small></span></button>`).join("") +
+      tags.map((h) => `<button class="result" data-tag="${esc(h)}"><span class="tag-ic">#</span><span><b>${esc(h)}</b><small>Posts from this studio</small></span></button>`).join("")
+      : `<p class="no-results">No results for "${esc(q)}"</p>`;
+  }
+  function openUser(u) {
+    if (u === profile.user) return router.go("profile");
+    const chat = DATA.chats.find((c) => c.user === u);
+    sheet.openCustom(u, `
+      <div class="about">${avatar(u, "big")}<b>${esc(u)}</b><p>${chat ? esc(chat.active) : "Suggested for you"}</p>
+        <div class="prof-buttons wide"><button class="btn primary" data-act="follow">Follow</button><button class="btn" data-act="message">Message</button></div></div>`,
+      (act, btn) => {
+        if (act === "follow") { const on = btn.classList.toggle("primary") === false; btn.textContent = on ? "Following" : "Follow"; }
+        if (act === "message") { thenSheet(() => openChat(u)); }
+      });
+  }
+
+  /* ---------- Reels ---------- */
+  function renderReels() {
+    const order = [4, ...posts.map((_, i) => i).filter((i) => i !== 4)];
+    $("#reelsList").innerHTML = order.map((i) => {
+      const p = posts[i];
+      return `
+      <article class="reel post" data-post="${i}">
+        <div class="photo-wrap reel-media"><img class="photo" src="${img(p.image)}" alt="Reel ${i + 1}"><svg class="burst" aria-hidden="true"><use href="#i-heart"/></svg></div>
+        <div class="reel-info">
+          <div class="reel-user"><button class="who" data-go-profile>${avatar(profile.user)}<b>${esc(profile.user)}</b></button><button class="reel-follow" data-reel-follow>${isFollowing ? "Following" : "Follow"}</button></div>
+          <p class="reel-cap">${richText(p.caption.split("\n")[0])}</p>
+          <div class="reel-audio">${icon("music", "xs")} ${esc(p.audio || `${profile.user} · Original audio`)}</div>
+        </div>
+        <div class="reel-rail">
+          <button class="like${liked.has(i) ? " liked" : ""}" aria-label="Like" aria-pressed="${liked.has(i)}">${icon("heart")}<span class="rail-n" data-like-n>${fmt(posts[i].likes + (liked.has(i) && !p.likedByMe ? 1 : 0) - (!liked.has(i) && p.likedByMe ? 1 : 0))}</span></button>
+          <button data-comments aria-label="Comments">${icon("comment")}<span class="rail-n">${fmt(p.commentCount)}</span></button>
+          <button data-share aria-label="Share">${icon("send")}</button>
+          <button class="save${saved.has(i) ? " saved" : ""}" aria-label="Save" aria-pressed="${saved.has(i)}">${icon("save")}</button>
+          <button data-post-menu aria-label="More options">${icon("dots", "solid md")}</button>
+        </div>
+      </article>`;
+    }).join("");
+  }
+  onShow.reels = renderReels;
+
+  /* ---------- Inbox & chat ---------- */
+  const unread = new Set(["pilates.by.studio", "move.with.maya"]);
+  let chatUser = null, typingTimer = 0;
+  const lastLine = (c) => { const m = c.messages[c.messages.length - 1]; return m ? (m[0] === "me" ? "You: " : "") + m[1] : "Say hi 👋"; };
+  function updateUnread() { $$("[data-unread]").forEach((b) => (b.textContent = unread.size || "")); }
+  function renderInbox(filter = "") {
+    $$("[data-bind=me]").forEach((el) => (el.textContent = DATA.me.handle));
+    const q = filter.trim().toLowerCase();
+    $("#chatList").innerHTML = DATA.chats.filter((c) => c.user.includes(q)).map((c) => `
+      <button class="chat-row${unread.has(c.user) ? " unread" : ""}" data-chat="${esc(c.user)}">
+        ${avatar(c.user)}<span><b>${esc(c.user)}</b><small>${esc(lastLine(c))}</small></span>${unread.has(c.user) ? '<i class="dot"></i>' : ""}
+      </button>`).join("") || `<p class="no-results">No chats found</p>`;
+  }
+  onShow.inbox = () => renderInbox($("#inboxSearch").value);
+  function getChat(u) {
+    let c = DATA.chats.find((x) => x.user === u);
+    if (!c) { c = { user: u, active: "Active today", messages: [], auto: ["Hey! 👋", "Merci! 🤍"] }; DATA.chats.unshift(c); }
+    return c;
+  }
+  function renderChat() {
+    const c = getChat(chatUser);
+    $("#chatWho").innerHTML = `${avatar(c.user)}<span><b>${esc(c.user)}</b><small>${esc(c.active)}</small></span>`;
+    $("#chatBody").innerHTML = `<div class="chat-intro">${avatar(c.user, "big")}<b>${esc(c.user)}</b><span>Instagram · ${c.user === profile.user ? "12.4K followers" : "You follow each other"}</span></div>` +
+      c.messages.map(([who, text]) => `<div class="bubble ${who}">${richText(text)}</div>`).join("");
+    const sc = $("#chatBody"); sc.scrollTop = sc.scrollHeight;
+  }
+  function openChat(u) {
+    chatUser = u; unread.delete(u); updateUnread();
+    router.go("chat");
+  }
+  onShow.chat = () => renderChat();
+  function sendChat(text) {
+    const c = getChat(chatUser);
+    c.messages.push(["me", text]); renderChat();
+    clearTimeout(typingTimer);
+    const reply = c.auto.length ? c.auto[(c.sent = (c.sent || 0) + 1) % c.auto.length] : null;
+    if (!reply) return;
+    const who = chatUser;
+    setTimeout(() => {
+      if (router.current === "chat" && chatUser === who) {
+        $("#chatBody").insertAdjacentHTML("beforeend", '<div class="bubble them typing"><i></i><i></i><i></i></div>');
+        $("#chatBody").scrollTop = 1e6;
+      }
+    }, 700);
+    typingTimer = setTimeout(() => {
+      c.messages.push(["them", reply]);
+      if (router.current === "chat" && chatUser === who) renderChat(); else { unread.add(who); updateUnread(); }
+    }, 2200);
+  }
+  $("#chatForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inp = $("#chatForm input"), text = inp.value.trim();
+    if (!text) return;
+    inp.value = ""; $("#chatForm").classList.remove("typing"); sendChat(text);
+  });
+  $("#chatForm input").addEventListener("input", (e) => $("#chatForm").classList.toggle("typing", !!e.target.value.trim()));
+  $("#chatHeart").addEventListener("click", () => sendChat("❤️"));
+  $("#inboxSearch").addEventListener("input", (e) => renderInbox(e.target.value));
+  // A story reply lands in that person's chat.
+  window.addEventListener("story-reply", (e) => { const c = getChat(e.detail.user); c.messages.push(["me", `Replied to your story: ${e.detail.text}`]); });
+
+  /* ---------- Activity ---------- */
+  function renderActivity() {
+    let group = "";
+    $("#activityList").innerHTML = DATA.activity.map((a) => {
+      const head = a.group !== group ? `<h3 class="act-group">${esc((group = a.group))}</h3>` : "";
+      return `${head}<div class="act-row">${avatar(a.user)}<p><b>${esc(a.user)}</b> ${richText(a.text)} <span class="c-time">${esc(a.time)}</span></p>${
+        a.follow ? `<button class="btn primary act-follow" data-follow-back>Follow back</button>` : a.thumb ? `<img class="act-thumb" src="${img(a.thumb)}" alt="">` : ""}</div>`;
+    }).join("");
+    $("#feed .has-dot").classList.add("seen");
+  }
+  onShow.activity = renderActivity;
+
+  /* ---------- Your profile ---------- */
+  let meTab = "grid";
+  function renderMe() {
+    $$("[data-bind=me]").forEach((el) => (el.textContent = DATA.me.handle));
+    const savedList = [...saved];
+    $("#meBody").innerHTML = `
+      <div class="prof-head"><span class="prof-avatar">${avatar(ME)}</span>
+        <div class="stats"><div><b>0</b><span>posts</span></div><div><b>248</b><span>followers</span></div><div><b>312</b><span>following</span></div></div></div>
+      <div class="bio"><b>${esc(DATA.me.name)}</b><div>Pilates lover 🌿 · Doucement, toujours</div></div>
+      <div class="prof-buttons"><button class="btn" data-edit-profile>Edit profile</button><button class="btn" data-share-profile>Share profile</button></div>
+      <div class="tabs" role="tablist">
+        <button class="tab${meTab === "grid" ? " active" : ""}" data-me-tab="grid" role="tab" aria-label="Your posts">${icon("grid", "solid md")}</button>
+        <button class="tab${meTab === "saved" ? " active" : ""}" data-me-tab="saved" role="tab" aria-label="Saved">${icon("bookmark")}</button>
+      </div>
+      ${meTab === "grid"
+        ? `<div class="empty-state">${icon("plus-circle", "big")}<b>Share photos and videos</b><span>When you share photos and videos, they'll appear on your profile.</span><button class="link-btn" data-create>Share your first photo</button></div>`
+        : savedList.length
+          ? `<div class="grid">${savedList.map((i) => `<button data-open-post="${i}" aria-label="Open saved post ${i + 1}"><img src="${img(posts[i].image)}" alt=""></button>`).join("")}</div>`
+          : `<div class="empty-state">${icon("bookmark", "big")}<b>Save what you love</b><span>Tap the bookmark on any post to save it here. Only you can see what you've saved.</span></div>`}`;
+  }
+  onShow.me = renderMe;
+  onShow.explore = () => { if (!$("#exploreGrid").innerHTML) renderExplore(); };
+  onShow.feed = () => { if (feedMode !== "foryou") renderFeed(); };
+
   /* ================= events ================= */
   document.addEventListener("click", (e) => {
     const t = e.target.closest("button");
@@ -1009,6 +1566,43 @@ document.addEventListener("DOMContentLoaded", () => {
     const i = postEl ? +postEl.dataset.post : null;
 
     if (t.matches("[data-back]")) return nav.back();
+    if (t.dataset.go) return t.dataset.go === router.current ? ($(`#${router.current} .scroll`).scrollTop = 0) : router.go(t.dataset.go);
+    if (t.id === "feedSwitch") return toggleFeedMenu();
+    if (t.dataset.feedMode) { feedMode = t.dataset.feedMode; toggleFeedMenu(false); feedSwitch.focus(); renderFeed(); return; }
+    if (t.matches("[data-post-menu]")) return postMenu(i, postEl);
+    if (t.dataset.unhide) { hidden.delete(+t.dataset.unhide); renderFeed(); return; }
+    if (t.matches("[data-profile-menu]")) return profileMenu();
+    if (t.matches("[data-notify]")) return notifySheet();
+    if (t.id === "suggestBtn") {
+      const box = $("#suggested"), open = box.hidden;
+      if (open && !box.innerHTML) renderSuggested();
+      box.hidden = !open; t.setAttribute("aria-expanded", open); t.classList.toggle("on", open);
+      return;
+    }
+    if (t.matches("[data-hide-sugg]")) { $("#suggested").hidden = true; $("#suggestBtn").classList.remove("on"); return $("#suggestBtn").setAttribute("aria-expanded", false); }
+    if (t.matches("[data-remove-sugg]")) return t.closest(".sugg-card").remove();
+    if (t.matches("[data-sugg-follow], [data-follow-back]")) {
+      const on = t.classList.toggle("primary") === false;
+      t.textContent = on ? "Following" : (t.matches("[data-follow-back]") ? "Follow back" : "Follow");
+      return;
+    }
+    if (t.matches("[data-reel-follow]")) { setFollowing(!isFollowing); $$("[data-reel-follow]").forEach((b) => (b.textContent = isFollowing ? "Following" : "Follow")); return; }
+    if (t.dataset.chat) return openChat(t.dataset.chat);
+    if (t.matches("[data-call]")) return toast("Calling isn't available in this demo");
+    if (t.id === "newMessage") return router.go("explore");
+    if (t.dataset.openUser) return openUser(t.dataset.openUser);
+    if (t.dataset.tag) { $("#searchInput").value = ""; runSearch(""); return router.go("profile"); }
+    if (t.dataset.meTab) { meTab = t.dataset.meTab; return renderMe(); }
+    if (t.matches("[data-edit-profile]")) return toast("Editing isn't available in this demo");
+    if (t.matches("[data-create]")) return toast("The camera isn't available in this demo");
+    if (t.matches("[data-settings]")) {
+      return sheet.menu("", [
+        { icon: "bookmark", label: "Saved", run: () => { meTab = "saved"; nav.back(); renderMe(); } },
+        { icon: "star", label: "Favorites", run: () => { feedMode = "favorites"; nav.back(); renderFeed(); setTimeout(() => router.home(), 60); } },
+        { icon: "info", label: "About this demo", run: () => { nav.back(); toast("A clickable mock-up — nothing is posted anywhere"); } }
+      ]);
+    }
+    if (t.id === "searchCancel") { $("#searchInput").value = ""; $("#searchInput").blur(); t.hidden = true; return runSearch(""); }
     if (t.matches("[data-home]")) return router.home();
     if (t.matches("[data-go-profile]")) return router.go("profile");
     if (t.dataset.openPost) return router.go("posts", +t.dataset.openPost);
@@ -1036,10 +1630,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (t.matches(".your-story")) return toast("Story camera isn't available here");
     if (t.id === "followBtn") {
-      const following = t.classList.toggle("primary") === false;
-      t.innerHTML = following ? `Following ${icon("chevron", "sm")}` : "Follow";
-      $("#followerCount").textContent = following ? "12.4K" : profile.stats.followers;
-      if (following) toast(`You're now following ${profile.user}`);
+      setFollowing(!isFollowing);
+      if (isFollowing) toast(`You're now following ${profile.user}`);
     }
   });
 
@@ -1069,6 +1661,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (e) => {
     if (e.target.matches("input")) { if (e.key === "Escape") e.target.blur(); return; }
+    if (!feedMenu.hidden && e.key === "Escape") { toggleFeedMenu(false); return feedSwitch.focus(); }
     if (sheet.isOpen) { if (e.key === "Escape") nav.back(); return; }
     if (story.isOpen) {
       if (e.key === "Escape") nav.back();
@@ -1077,10 +1670,15 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (e.key === "Escape" && router.current !== "feed") nav.back();
   });
 
+  document.addEventListener("pointerdown", (e) => { if (!feedMenu.hidden && !e.target.closest("#feedMenu, #feedSwitch")) toggleFeedMenu(false); });
+  $("#searchInput").addEventListener("input", (e) => runSearch(e.target.value));
+  $("#searchInput").addEventListener("focus", () => ($("#searchCancel").hidden = false));
+
   /* ================= start ================= */
   renderBottomNavs();
   renderFeed();
   renderProfile();
+  updateUnread();
   // Open on the profile, with the home feed as the previous screen.
   try { history.replaceState({ screen: "feed" }, ""); } catch (_) { nav.native = false; }
   nav.push({ screen: "profile" });
