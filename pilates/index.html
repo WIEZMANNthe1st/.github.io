@@ -735,8 +735,9 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
  *   "contain" – a square post shown on a blurred background
  */
 const DATA = {
-  home: "pilates.by.studio",           // the profile the app opens on
+  home: "pilates.by.studio",           // the main profile (Home tab profile, favorites, etc.)
   storyDuration: 5000,                 // ms per story slide
+  startFeed: "following",              // the app opens on this feed: "following", "foryou" or "favorites"
   profiles: {},
   me: {
     user: "you", handle: "your.account", name: "You", avatar: "post-7",
@@ -1532,7 +1533,7 @@ const activeStory = (user) => feed.stories.find((s) => s.user === user && s.slid
 
 /* ---- js/50-feed.js ---- */
 /* Home feed: story row, posts, the For you / Following / Favorites switcher, bottom bars. */
-let feedMode = "foryou";
+let feedMode = DATA.startFeed || "following";   // the app opens on this feed
 const FEED_MODES = { foryou: "For you", following: "Following", favorites: "Favorites" };
 
 function renderBottomNavs() {
@@ -2076,14 +2077,13 @@ document.addEventListener("pointerdown", (e) => {
 });
 
 /* ---- js/90-start.js ---- */
-/* Start: draw everything, then open on the home profile with the feed as the previous screen. */
+/* Start: draw everything, then open on the home feed (Following). */
 renderBottomNavs();
 renderFeed();
 renderProfile(HOME);
 updateUnread();
 try { history.replaceState({ screen: "feed" }, ""); } catch (_) { nav.native = false; }
-nav.push({ screen: "profile", user: HOME });
-router.show("profile");
+router.show("feed");
 
 });
 </script>
