@@ -1,17 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#feda75"/>
+      <stop offset="0.28" stop-color="#fa7e1e"/>
+      <stop offset="0.55" stop-color="#d62976"/>
+      <stop offset="0.8" stop-color="#962fbf"/>
+      <stop offset="1" stop-color="#4f5bd5"/>
+    </linearGradient>
+  </defs>
   <!-- Full-bleed square: phones round the corners themselves. -->
-  <rect width="512" height="512" fill="#6f8f72"/>
-  <circle cx="256" cy="268" r="170" fill="#f4ede3"/>
+  <rect width="512" height="512" fill="url(#g)"/>
   <!-- mat -->
-  <rect x="132" y="372" width="248" height="16" rx="8" fill="#c9764f"/>
+  <rect x="122" y="378" width="268" height="18" rx="9" fill="#fff" opacity=".85"/>
   <!-- seated side-stretch figure -->
-  <g fill="none" stroke="#3f5a44" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M190 360 Q256 336 322 360"/>            <!-- crossed legs -->
-    <path d="M256 344 Q248 284 222 236"/>            <!-- torso bending -->
-    <path d="M226 246 Q262 168 336 176"/>            <!-- arm reaching over -->
-    <path d="M250 306 Q292 320 318 352"/>            <!-- lower arm on knee -->
+  <g fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M182 362 Q256 336 330 362"/>
+    <path d="M256 346 Q248 282 220 230"/>
+    <path d="M224 242 Q262 158 344 168"/>
+    <path d="M250 306 Q294 320 322 354"/>
   </g>
-  <circle cx="204" cy="206" r="24" fill="#3f5a44"/>
+  <circle cx="200" cy="198" r="26" fill="#fff"/>
   <!-- leaf -->
-  <path d="M352 132 C384 120 404 138 400 168 C368 176 350 160 352 132 Z" fill="#c9764f"/>
+  <path d="M360 118 C396 104 418 124 414 158 C378 166 358 148 360 118 Z" fill="#fff"/>
 </svg>
