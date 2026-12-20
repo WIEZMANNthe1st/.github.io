@@ -19,7 +19,7 @@
 /* ---- css/00-base.css ---- */
 /* Base: reset, icons, avatars, buttons, shared bits. */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; height: 100%; overflow: hidden; }   /* only the screens inside the app scroll */
 /* rows that scroll sideways (stories, highlights, suggestions) show no scroll bar, as in Instagram */
 .stories, .highlights, .sugg-row { scrollbar-width: none; }
 .stories::-webkit-scrollbar, .highlights::-webkit-scrollbar, .sugg-row::-webkit-scrollbar { display: none; }
@@ -74,7 +74,7 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 
 /* ---- css/10-shell.css ---- */
 /* App shell: phone frame, status bar, screens, top and bottom bars. */
-.app { position: relative; width: 100%; max-width: 430px; height: 100vh; height: 100dvh; margin: 0 auto; background: #fff; overflow: hidden; }
+.app { position: relative; width: 100%; max-width: 430px; height: 100vh; height: 100dvh; height: var(--app-h, 100dvh); margin: 0 auto; background: #fff; overflow: hidden; }
 .status { position: absolute; inset: 0 0 auto; z-index: 5; height: 44px; padding: 0 24px 0 32px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 16px; background: #fff; }
 .status .right { display: flex; gap: 6px; align-items: center; }
 .status .ic { width: 18px; height: 12px; stroke-width: 2.6; }
@@ -1212,6 +1212,23 @@ const favorites = new Set();         // accounts added to Favorites
 const hiddenPosts = new Set();       // posts marked "Not interested"
 const notify = { posts: false, stories: false, reels: false, live: false };
 let profile = PROFILES[HOME];        // the profile on screen
+
+/* ---- js/05-viewport.js ---- */
+/* Fit the app to the part of the screen you can actually see.
+ * After a refresh, phone browsers can show a bar (address bar, the phone's navigation bar)
+ * without updating the CSS screen height in time, so the bottom bar ended up under it.
+ * Here the visible height is measured and kept up to date as bars appear and hide. */
+(() => {
+  const fit = () => {
+    document.documentElement.style.setProperty("--app-h", `${window.innerHeight}px`);
+    if (window.scrollY) window.scrollTo(0, 0);           // the page itself never scrolls
+  };
+  try { history.scrollRestoration = "manual"; } catch (_) {}
+  fit();
+  ["resize", "orientationchange", "pageshow"].forEach((ev) => window.addEventListener(ev, fit));
+  if (window.visualViewport) visualViewport.addEventListener("resize", fit);
+  [100, 400, 1000, 2500].forEach((ms) => setTimeout(fit, ms));   // bars animate in after a refresh
+})();
 
 /* ---- js/10-posts.js ---- */
 /* Posts: one template used by the feed, the profile's post list and (in part) reels. */
