@@ -106,7 +106,7 @@ img { display: block; }
 .bio .tagline .ic { color: #7a8f6a; stroke-width: 1.3; width: 18px; height: 20px; }
 .prof-buttons { display: flex; gap: 6px; padding: 12px 14px 0; }
 .btn { flex: 1; height: 32px; border-radius: 8px; font-weight: 600; font-size: 14px; background: #efefef; }
-.btn.primary { background: #0095f6; color: #fff; }
+.btn.primary { background: #0074cc; color: #fff; }
 .btn.square { flex: 0 0 34px; display: flex; align-items: center; justify-content: center; }
 .followed { display: flex; align-items: center; gap: 8px; padding: 12px 6px 0 14px; font-size: 13px; line-height: 1.3; }
 .followed img { width: 34px; height: 23px; object-fit: cover; }
@@ -151,7 +151,7 @@ img { display: block; }
 .story-item .ring .avatar-img { width: 100%; height: 100%; border: 3px solid #fff; font-size: 22px; }
 .story-item .ring.none { background: none; padding: 0; position: relative; }
 .story-item .ring.none .avatar-img { border: 1px solid #dbdbdb; }
-.story-item .plus { position: absolute; right: 0; bottom: 2px; width: 22px; height: 22px; border-radius: 50%; background: #0095f6; color: #fff; border: 2.5px solid #fff; font-size: 17px; line-height: 15px; font-weight: 600; }
+.story-item .plus { position: absolute; right: 0; bottom: 2px; width: 22px; height: 22px; border-radius: 50%; background: #0074cc; color: #fff; border: 2.5px solid #fff; font-size: 17px; line-height: 15px; font-weight: 600; }
 .bottom-nav .me.initial { width: 26px; height: 26px; }
 
 /* ---------- richer posts ---------- */
@@ -175,7 +175,7 @@ img { display: block; }
 .add-comment input { flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 14px; color: #000; background: none; padding: 6px 0; }
 .add-comment input::placeholder { color: #737373; }
 .add-comment .quick { font-size: 13px; letter-spacing: 2px; }
-.post-btn { color: #0095f6; font-weight: 600; font-size: 14px; display: none; }
+.post-btn { color: #0074cc; font-weight: 600; font-size: 14px; display: none; }
 .add-comment.typing .post-btn { display: block; }
 .add-comment.typing .quick { display: none; }
 .caught-up { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 20px 36px; border-top: 1px solid #efefef; text-align: center; font-size: 14px; }
@@ -225,7 +225,7 @@ img { display: block; }
 .share-person { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; }
 .share-person .avatar-img { width: 66px; height: 66px; font-size: 24px; }
 .share-person span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.share-person.sent span { color: #0095f6; font-weight: 600; }
+.share-person.sent span { color: #0074cc; font-weight: 600; }
 .share-row { display: flex; justify-content: space-around; padding: 8px 6px 18px; border-top: 1px solid #efefef; }
 .share-row button { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; }
 .share-ic { width: 52px; height: 52px; border-radius: 50%; background: #efefef; display: flex; align-items: center; justify-content: center; }
@@ -251,6 +251,19 @@ img { display: block; }
   .story-head { top: calc(env(safe-area-inset-top, 0px) + 20px); }
   .story-viewer .slide.full { top: env(safe-area-inset-top, 0px); }
 }
+
+/* ---------- QA fixes ---------- */
+.c-body, .post .comment span, .post .caption { overflow-wrap: anywhere; }
+.add-comment input:focus-visible { box-shadow: inset 0 -2px #0074cc; }
+.sheet-input input:focus-visible { border-color: #0074cc; box-shadow: 0 0 0 1px #0074cc; }
+.reply input:focus-visible { border-color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.6); }
+.bar-top .grow { min-width: 0; }
+.handle { min-width: 0; white-space: nowrap; }
+.handle > span { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 359px) { .handle { margin-left: 0; font-size: 17px; } .bar-top .icon-btn { width: 40px; } }
+/* Phones: no double-tap zoom delay; long-press on stories shouldn't pop the image menu. */
+button, .photo-wrap, .tap { touch-action: manipulation; }
+.story-viewer, .photo-wrap { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 </style>
 </head>
 <body>
