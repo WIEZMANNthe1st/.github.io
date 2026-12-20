@@ -427,6 +427,22 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 /* Your profile (reuses the profile styles). */
 #me .bio div { margin-top: 2px; }
 
+/* ---- css/75-people.css ---- */
+/* Followers / following lists. */
+.stats button { display: block; }
+.people-tabs { margin-top: 0; border-bottom: 1px solid #efefef; flex-shrink: 0; }
+.people-tabs .tab { font-size: 14px; font-weight: 600; color: #737373; }
+.people-tabs .tab.active { color: #000; }
+#people .inbox-search, #mypeople .inbox-search { margin-top: 12px; }
+.person { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 16px; }
+.person-who { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; text-align: left; font-size: 14px; }
+.person-who .avatar-img { width: 48px; height: 48px; font-size: 18px; flex-shrink: 0; }
+.person-who > span:not(.avatar-img) { display: flex; flex-direction: column; min-width: 0; }
+.person-who b, .person-who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.person-who b { display: flex; align-items: center; }
+.person-who small { color: #737373; font-size: 13px; }
+.follow-btn { flex: 0 0 auto; padding: 0 18px; }
+
 /* ---- css/90-installed-app.css ---- */
 /* Installed on the home screen: the phone shows its own status bar, so hide the fake one. */
 @media (display-mode: standalone) {
@@ -561,6 +577,42 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
     <nav class="bottom-nav" aria-label="Main"></nav>
   </section>
 
+  <!-- Followers / following of a profile -->
+  <section class="screen" id="people" aria-label="Followers and following">
+    <header class="bar-top">
+      <button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <span class="grow"><b class="inbox-title" data-bind="user"></b></span>
+      <span style="width:44px"></span>
+    </header>
+    <div class="tabs people-tabs" role="tablist">
+      <button class="tab" data-people-tab="followers" role="tab"></button>
+      <button class="tab" data-people-tab="following" role="tab"></button>
+    </div>
+    <div class="scroll">
+      <label class="search-box inbox-search"><svg class="ic md"><use href="#i-search"/></svg><input class="people-search" type="search" placeholder="Search" aria-label="Search accounts" autocomplete="off"></label>
+      <div class="people-list"></div>
+    </div>
+    <nav class="bottom-nav" aria-label="Main"></nav>
+  </section>
+
+  <!-- Your own followers / following -->
+  <section class="screen" id="mypeople" aria-label="Your followers and following">
+    <header class="bar-top">
+      <button class="icon-btn" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <span class="grow"><b class="inbox-title" data-bind="user"></b></span>
+      <span style="width:44px"></span>
+    </header>
+    <div class="tabs people-tabs" role="tablist">
+      <button class="tab" data-people-tab="followers" role="tab"></button>
+      <button class="tab" data-people-tab="following" role="tab"></button>
+    </div>
+    <div class="scroll">
+      <label class="search-box inbox-search"><svg class="ic md"><use href="#i-search"/></svg><input class="people-search" type="search" placeholder="Search" aria-label="Search accounts" autocomplete="off"></label>
+      <div class="people-list"></div>
+    </div>
+    <nav class="bottom-nav" aria-label="Main"></nav>
+  </section>
+
   <!-- Explore + search -->
   <section class="screen" id="explore" aria-label="Search">
     <header class="bar-top search-bar">
@@ -689,15 +741,21 @@ const DATA = {
   me: {
     user: "you", handle: "your.account", name: "You", avatar: "post-7",
     stats: { posts: "0", followers: "248", following: "312" },
-    bio: "Pilates lover 🌿 · Doucement, toujours"
+    bio: "Pilates lover 🌿 · Doucement, toujours",
+    // Accounts you follow when the app opens (first two have pages; the rest are invented pilates & beauty accounts).
+    following: ["yasmin.mann", "pilates.by.studio", "studio.flow", "glow.skin.haifa", "reformer.haifa", "the.brow.room",
+                "move.with.maya", "skin.ritual.il", "mat.and.breath", "nails.by.rana", "core.club", "clean.beauty.notes",
+                "pilates.girls.il", "self.care.sunday", "claire.pilates.paris", "lashes.by.noura", "stretch.with.dana", "spa.days.nazareth"],
+    followers: ["yasmin.mann", "pilates.by.studio", "lina.khoury", "noa.levi", "dana.cohen", "shira.m", "tal.benami",
+                "move.with.maya", "maya.moves", "core.daily", "morning.moves", "fit.with.ana"]
   }
 };
 
 /* ---- data/10-accounts.js ---- */
 // Every account that appears anywhere. Accounts without "avatar" get a coloured initial.
 DATA.accounts = {
-  "pilates.by.studio": { avatar: "studio-avatar", location: "Tel Aviv", joined: "March 2021", kind: "Pilates studio" },
-  "yasmin.mann":       { avatar: "yasmin-avatar", verified: true, location: "Haifa", joined: "June 2016" },
+  "pilates.by.studio": { avatar: "studio-avatar", location: "Tel Aviv", joined: "March 2021", kind: "Pilates studio", name: "Pilates by Studio" },
+  "yasmin.mann":       { avatar: "yasmin-avatar", verified: true, location: "Haifa", joined: "June 2016", name: "Yasmin Mann" },
   "move.with.maya":    { avatar: "post-5" },
   "studio.flow":       { avatar: "post-2" },
   "green.bowl.tlv":    { avatar: "post-8" },
@@ -710,13 +768,40 @@ DATA.accounts = {
   // Yasmin's friends (comments are in English, Hebrew and Arabic)
   "noa.levi": {}, "rana.slim": {}, "karim_h": {}, "dana.cohen": {}, "lina.khoury": {}, "shira.m": {},
   "tal.benami": {}, "rania.m": {}, "elias_khoury88": {}, "noura.s": {}, "layla.h": {}, "mariam.n": {},
-  "samar.a": {}, "rana.haddad": {}, "sara.mansour": {}, "george.haddad": {}
+  "samar.a": {}, "rana.haddad": {}, "sara.mansour": {}, "george.haddad": {},
+
+  // Accounts in Yasmin's "following" list. Invented names, not real pages.
+  "reformer.haifa":      { name: "Reformer Haifa · Pilates" },
+  "pilates.on.carmel":   { name: "Pilates on Carmel" },
+  "mat.and.breath":      { name: "Mat & Breath" },
+  "pilates.girls.il":    { name: "Pilates Girls IL" },
+  "stretch.with.dana":   { name: "Dana · Stretch & Mobility" },
+  "core.and.posture":    { name: "Core & Posture Coach" },
+  "glow.skin.haifa":     { name: "Glow Skin Clinic · Haifa" },
+  "the.brow.room":       { name: "The Brow Room" },
+  "nails.by.rana":       { name: "Rana · Nail Art" },
+  "lashes.by.noura":     { name: "Noura · Lash Studio" },
+  "skin.ritual.il":      { name: "Skin Ritual · skincare tips" },
+  "hair.studio.galilee": { name: "Hair Studio Galilee" },
+  "bridal.makeup.lina":  { name: "Lina · Bridal Makeup" },
+  "clean.beauty.notes":  { name: "Clean Beauty Notes" },
+  "spa.days.nazareth":   { name: "Spa Days · Nazareth" },
+  "henna.and.gold":      { name: "Henna & Gold · bridal henna" },
+  "olive.soap.galilee":  { name: "Galilee Olive Soap" },
+  "self.care.sunday":    { name: "Self-care Sunday" }
 };
 
 /* ---- data/20-pilates-by-studio.js ---- */
 DATA.profiles["pilates.by.studio"] = {
   user: "pilates.by.studio",
   stats: { posts: "127", followers: "12.4K", following: "318" },
+  lists: {
+    following: ["yasmin.mann", "studio.flow", "core.club", "move.with.maya", "claire.pilates.paris",
+                "reformer.haifa", "mat.and.breath", "green.bowl.tlv", "pilates.girls.il", "stretch.with.dana"],
+    followers: ["you", "yasmin.mann", "move.with.maya", "studio.flow", "lena.flow", "studio.notes", "maya.moves",
+                "flow.and.form", "core.daily", "fit.with.ana", "morning.moves", "coastal.flow", "wellness.daily",
+                "studio.life", "active.days", "core.and.calm", "claire.pilates.paris", "elodie.mouvement", "camille.reformer"]
+  },
   bio: {
     lines: [
       { icon: "reformer", text: "Reformer & Mat Pilates", bold: true },
@@ -825,6 +910,21 @@ DATA.profiles["yasmin.mann"] = {
   },
   followedBy: { names: "lina.khoury, mariam.n", faces: ["lina.khoury", "mariam.n"], others: 12 },
   tabs: ["posts", "tagged"],
+  // Tap "followers" / "following" on the profile. Names come from accounts (or the handle).
+  lists: {
+    following: [
+      "george.haddad", "pilates.by.studio", "reformer.haifa", "glow.skin.haifa", "pilates.on.carmel",
+      "the.brow.room", "mat.and.breath", "nails.by.rana", "studio.flow", "skin.ritual.il",
+      "lashes.by.noura", "pilates.girls.il", "bridal.makeup.lina", "hair.studio.galilee", "stretch.with.dana",
+      "clean.beauty.notes", "core.club", "spa.days.nazareth", "henna.and.gold", "core.and.posture",
+      "olive.soap.galilee", "claire.pilates.paris", "self.care.sunday", "move.with.maya"
+    ],
+    followers: [
+      "you", "george.haddad", "lina.khoury", "mariam.n", "noa.levi", "dana.cohen", "rana.slim", "karim_h",
+      "shira.m", "tal.benami", "rania.m", "elias_khoury88", "noura.s", "layla.h", "samar.a", "rana.haddad",
+      "sara.mansour", "pilates.by.studio"
+    ]
+  },
   highlightTime: "",
   highlights: [
     { title: "Home",      cover: "yasmin-hl-home",      stories: ["yasmin-story-home"],      times: ["3h"] },
@@ -975,6 +1075,8 @@ const richText = (s) => '<bdi dir="auto">' + esc(s)
   .replace(/\n/g, "<br>") + "</bdi>";
 
 const account = (u) => DATA.accounts[u] || {};
+// Display name: the account's own, else made from the handle ("lina.khoury" -> "Lina Khoury").
+const displayName = (u) => account(u).name || u.split(/[._]/).filter((w) => !/^\d+$/.test(w)).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 const verified = (u) => (account(u).verified ? `<svg class="ic verified" role="img" aria-label="Verified"><use href="#i-verified"/></svg>` : "");
 
 const AVATAR_COLOURS = ["#c9764f", "#6b8f71", "#8b6fb0", "#d08a3c", "#4f7fae", "#b05a6f", "#5f8f8a"];
@@ -1025,7 +1127,7 @@ const liked = new Set(posts.flatMap((p, i) => (p.likedByMe ? [i] : [])));
 const saved = new Set();
 const likedComments = new Set();     // "postId:commentIndex"
 const seenStories = new Set();       // feed story indexes already watched
-const following = new Set();         // accounts you follow
+const following = new Set(DATA.me.following || []);   // accounts you follow
 const favorites = new Set();         // accounts added to Favorites
 const hiddenPosts = new Set();       // posts marked "Not interested"
 const notify = { posts: false, stories: false, reels: false, live: false };
@@ -1148,7 +1250,7 @@ const nav = {
   }
 };
 
-const PER_PROFILE = new Set(["profile", "posts"]);   // screens that show one account
+const PER_PROFILE = new Set(["profile", "posts", "people"]);   // screens that show one account
 
 const router = {
   current: null,
@@ -1503,8 +1605,9 @@ function renderProfile(user = profile.user) {
   $("#profile .handle").innerHTML = `<span>${esc(pr.user)}</span>${verified(pr.user)}${icon("chevron", "sm")}`;
   $("#profAvatar").innerHTML = avatar(pr.user);
   $("#profAvatar").classList.toggle("has-story", !!activeStory(pr.user));
-  $("#profStats").innerHTML = [[s.posts, "posts"], [s.followers, "followers"], [s.following, "following"]]
-    .map(([n, label]) => `<div><b${label === "followers" ? ' id="followerCount"' : ""}>${esc(n)}</b><span>${label}</span></div>`).join("");
+  $("#profStats").innerHTML = `<div><b>${esc(s.posts)}</b><span>posts</span></div>` +
+    [[s.followers, "followers"], [s.following, "following"]]
+      .map(([n, label]) => `<button data-people="${label}"><b${label === "followers" ? ' id="followerCount"' : ""}>${esc(n)}</b><span>${label}</span></button>`).join("");
   $("#profBio").innerHTML = (b.name ? `<div class="bio-name">${esc(b.name)}</div>` : "") +
     b.lines.map((l) => `<div class="row">${l.icon ? icon(l.icon) : ""}${l.bold ? `<b>${esc(l.text)}</b>` : `<bdi dir="auto">${esc(l.text)}</bdi>`}</div>`).join("") +
     (b.tagline ? `<div class="tagline">${esc(b.tagline)} ${icon("leaf")}</div>` : "");
@@ -1553,6 +1656,7 @@ function setFollowing(user, on) {
   on ? following.add(user) : following.delete(user);
   syncFollowBtn();
   $$(`[data-reel-follow="${user}"]`).forEach((b) => (b.textContent = on ? "Following" : "Follow"));
+  $$(`[data-follow-toggle="${user}"]`).forEach((b) => { b.classList.toggle("primary", !on); b.textContent = on ? "Following" : "Follow"; });
   if (feedMode !== "foryou") renderFeed();
 }
 function toggleFavorite(user) {
@@ -1630,12 +1734,12 @@ function notifySheet() {
 // Small panel for accounts that have no profile in DATA.profiles.
 function openUser(u) {
   if (PROFILES[u]) return router.go("profile", null, u);
-  const chat = DATA.chats.find((c) => c.user === u);
+  const chat = DATA.chats.find((c) => c.user === u), on = following.has(u);
   sheet.custom(u, `
-    <div class="about">${avatar(u, "big")}<b>${esc(u)}</b><p>${chat ? esc(chat.active) : "Suggested for you"}</p>
-      <div class="prof-buttons wide"><button class="btn primary" data-act="follow">Follow</button><button class="btn" data-act="message">Message</button></div></div>`,
+    <div class="about">${avatar(u, "big")}<b>${esc(u)}</b><p>${esc(account(u).name || (chat ? chat.active : "Suggested for you"))}</p>
+      <div class="prof-buttons wide"><button class="btn${on ? "" : " primary"}" data-act="follow">${on ? "Following" : "Follow"}</button><button class="btn" data-act="message">Message</button></div></div>`,
     (act, btn) => {
-      if (act === "follow") { const on = btn.classList.toggle("primary") === false; btn.textContent = on ? "Following" : "Follow"; }
+      if (act === "follow") { setFollowing(u, !following.has(u)); btn.classList.toggle("primary", !following.has(u)); btn.textContent = following.has(u) ? "Following" : "Follow"; }
       if (act === "message") thenSheet(() => openChat(u));
     });
 }
@@ -1803,7 +1907,7 @@ function renderMe() {
       : `<div class="empty-state">${icon("bookmark", "big")}<b>Save what you love</b><span>Tap the bookmark on any post to save it here. Only you can see what you've saved.</span></div>`;
   $("#meBody").innerHTML = `
     <div class="prof-head"><span class="prof-avatar">${avatar(ME)}</span>
-      <div class="stats"><div><b>${esc(s.posts)}</b><span>posts</span></div><div><b>${esc(s.followers)}</b><span>followers</span></div><div><b>${esc(s.following)}</b><span>following</span></div></div></div>
+      <div class="stats"><div><b>${esc(s.posts)}</b><span>posts</span></div><button data-people="followers" data-mine><b>${esc(s.followers)}</b><span>followers</span></button><button data-people="following" data-mine><b>${esc(s.following)}</b><span>following</span></button></div></div>
     <div class="bio"><b>${esc(m.name)}</b><div>${esc(m.bio)}</div></div>
     <div class="prof-buttons"><button class="btn" data-edit-profile>Edit profile</button><button class="btn" data-share-profile>Share profile</button></div>
     <div class="tabs" role="tablist">${tab("grid", icon("grid", "solid md"), "Your posts")}${tab("saved", icon("bookmark"), "Saved")}</div>
@@ -1818,6 +1922,48 @@ function settingsMenu() {
     { icon: "info", label: "About this demo", run: () => closeWith("A clickable mock-up — nothing is posted anywhere") }
   ]);
 }
+
+/* ---- js/57-people.js ---- */
+/* Followers / following lists: a profile's (#people) and your own (#mypeople). Tap the counts. */
+let peopleTab = "following";
+
+// Your own lists: the "following" list is the order in DATA.me plus anyone you followed since.
+function myLists() {
+  const base = DATA.me.following || [];
+  return { following: [...base, ...[...following].filter((u) => !base.includes(u))], followers: DATA.me.followers || [] };
+}
+
+function openPeople(tab, mine) {
+  peopleTab = tab;
+  const scr = mine ? "mypeople" : "people";
+  $(`#${scr} .people-search`).value = "";
+  mine ? router.go(scr) : router.go(scr, null, profile.user);
+}
+
+function renderPeople(mine) {
+  const scr = $(mine ? "#mypeople" : "#people");
+  const src = mine ? { user: DATA.me.handle, lists: myLists(), stats: DATA.me.stats } : profile;
+  const lists = src.lists || { followers: [], following: [] };
+  $$("[data-bind=user]", scr).forEach((el) => (el.textContent = src.user));
+  $$("[data-people-tab]", scr).forEach((b) => {
+    const k = b.dataset.peopleTab, on = k === peopleTab;
+    b.classList.toggle("active", on); b.setAttribute("aria-selected", on);
+    b.textContent = `${src.stats[k]} ${k}`;
+  });
+  const q = $(".people-search", scr).value.trim().toLowerCase();
+  const list = (lists[peopleTab] || []).filter((u) => !q || u.includes(q) || displayName(u).toLowerCase().includes(q));
+  $(".people-list", scr).innerHTML = list.map((u) => {
+    const me = u === ME, on = following.has(u);
+    const btn = me ? "" : `<button class="btn${on ? "" : " primary"} follow-btn" data-follow-toggle="${esc(u)}">${on ? "Following" : "Follow"}</button>`;
+    return `<div class="person">
+      <button class="person-who" data-person="${esc(me ? ME : u)}">${avatar(u)}<span><b>${esc(me ? DATA.me.handle : u)}${verified(u)}</b><small>${esc(me ? DATA.me.name : displayName(u))}</small></span></button>${btn}
+    </div>`;
+  }).join("") || `<p class="no-results">${q ? `No results for "${esc(q)}"` : "No accounts yet"}</p>`;
+}
+const currentPeopleIsMine = () => router.current === "mypeople";
+onShow.people = () => renderPeople(false);
+onShow.mypeople = () => renderPeople(true);
+$$(".people-search").forEach((inp) => inp.addEventListener("input", () => renderPeople(currentPeopleIsMine())));
 
 /* ---- js/80-events.js ---- */
 /*
@@ -1871,6 +2017,10 @@ const CLICK = [
     playStory(t, s.user, s.slides || allHighlightSlides(s.user));
   }],
   [".your-story",          () => toast("Story camera isn't available here")],
+  ["[data-people]",        (t) => openPeople(t.dataset.people, t.hasAttribute("data-mine"))],
+  ["[data-people-tab]",    (t) => { peopleTab = t.dataset.peopleTab; renderPeople(currentPeopleIsMine()); }],
+  ["[data-follow-toggle]", (t) => setFollowing(t.dataset.followToggle, !following.has(t.dataset.followToggle))],
+  ["[data-person]",        (t) => (t.dataset.person === ME ? router.go("me") : openUser(t.dataset.person))],
   ["#followBtn",           () => {
     setFollowing(profile.user, !following.has(profile.user));
     if (following.has(profile.user)) toast(`You're now following ${profile.user}`);
