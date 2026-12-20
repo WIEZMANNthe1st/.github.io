@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>pilates.de.le.marais</title>
 <meta name="claude:search" content="A clickable mock-up of a social media profile for a fictional pilates studio, built to feel like a phone app. Browse a home feed with stories, open the studio profile, tap posts to like, save, comment and share, and watch full-screen stories and highlights. Warm neutral photos of reformer and mat classes.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -20,6 +20,9 @@
 /* Base: reset, icons, avatars, buttons, shared bits. */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
+/* rows that scroll sideways (stories, highlights, suggestions) show no scroll bar, as in Instagram */
+.stories, .highlights, .sugg-row { scrollbar-width: none; }
+.stories::-webkit-scrollbar, .highlights::-webkit-scrollbar, .sugg-row::-webkit-scrollbar { display: none; }
 body { background: #e9e9e9; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #000; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
 img { display: block; }
@@ -79,7 +82,7 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 .app.story-on .status { z-index: 30; background: #000; color: #fff; }
 .app.story-on .battery { background: #fff; color: #000; }
 
-.screen { position: absolute; inset: 44px 0 0; background: #fff; display: none; flex-direction: column; }
+.screen { position: absolute; inset: 44px 0 env(safe-area-inset-bottom, 0px); background: #fff; display: none; flex-direction: column; }   /* bottom: above the phone's own navigation bar */
 .screen.active { display: flex; }
 .scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .screen.in-fwd { animation: inFwd .28s ease-out; }
@@ -184,6 +187,7 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 .stats { flex: 1; display: flex; justify-content: space-around; text-align: center; }
 .stats b { display: block; font-size: 17px; }
 .stats span { font-size: 14px; }
+.stats button { display: block; }   /* followers / following open the lists */
 
 .bio { padding: 10px 14px 0; font-size: 14px; line-height: 1.35; }
 .bio-name { font-weight: 600; }
@@ -191,6 +195,9 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 .bio .row .ic { width: 20px; height: 18px; stroke-width: 1.5; }
 .bio .tagline { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 17px; display: flex; align-items: center; gap: 8px; }
 .bio .tagline .ic { color: #7a8f6a; stroke-width: 1.3; width: 18px; height: 20px; }
+.bio .mention { color: #00376b; font: inherit; padding: 0; text-align: left; }
+.bio-link { display: flex; align-items: center; gap: 5px; color: #00376b; font: inherit; font-weight: 600; padding: 1px 0 0; }
+.bio-link .ic { width: 15px; height: 15px; stroke-width: 2; }
 
 .prof-buttons { display: flex; gap: 6px; padding: 12px 14px 0; }
 #suggestBtn.on { background: #dbdbdb; }
@@ -204,6 +211,7 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 .hl { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 72px; flex-shrink: 0; font-size: 12px; }
 .hl .ring { width: 62px; height: 62px; border-radius: 50%; border: 1px solid #dbdbdb; padding: 2px; }
 .hl .ring img { width: 100%; height: 100%; }
+.hl .ring.new { display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 300; color: #000; }   /* your "New" highlight */
 
 .tabs { display: flex; margin-top: 16px; }
 .tab { flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; color: #555; border-bottom: 1.5px solid transparent; }
@@ -230,17 +238,11 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 .sugg-card .btn { width: 100%; flex: none; }
 .sugg-x { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #737373; }
 
-/* bio: @mention and link */
-.bio .mention { color: #00376b; font: inherit; padding: 0; text-align: left; }
-.bio-link { display: flex; align-items: center; gap: 5px; color: #00376b; font: inherit; font-weight: 600; padding: 1px 0 0; }
-.bio-link .ic { width: 15px; height: 15px; stroke-width: 2; }
-.hl .ring.new { display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 300; color: #000; }
-
 /* ---- css/50-sheet.css ---- */
 /* Bottom sheets: comments, share, menus, info panels. */
 .sheet { position: absolute; inset: 0; z-index: 40; background: rgba(0,0,0,.4); display: none; }
 .sheet.open { display: block; }
-.sheet-panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 78%; display: flex; flex-direction: column; background: #fff; border-radius: 14px 14px 0 0; animation: sheetUp .25s ease-out; }
+.sheet-panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 78%; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px); background: #fff; border-radius: 14px 14px 0 0; animation: sheetUp .25s ease-out; }
 @keyframes sheetUp { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .sheet-panel { animation: none; } }
 .sheet-grab { display: flex; justify-content: center; padding: 8px 0 2px; cursor: grab; touch-action: none; }
@@ -325,7 +327,7 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 .tap { position: absolute; top: 116px; bottom: 72px; width: 50%; z-index: 2; }
 .tap.prev { left: 0; } .tap.next { right: 0; }
 
-.reply { position: absolute; left: 10px; right: 6px; bottom: 14px; z-index: 4; display: flex; align-items: center; gap: 4px; }
+.reply { position: absolute; left: 10px; right: 6px; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); z-index: 4; display: flex; align-items: center; gap: 4px; }
 .reply input { flex: 1; min-width: 0; height: 44px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,.85); background: transparent; color: #fff; padding: 0 18px; font: inherit; font-size: 15px; outline: none; }
 .reply input::placeholder { color: #fff; }
 .reply input:focus-visible { border-color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.6); }
@@ -338,7 +340,7 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(.6); } 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(-160px) scale(1.3); } }
 
 /* your own story: an "Activity" button instead of the reply bar */
-.story-activity { display: none; position: absolute; left: 14px; bottom: 18px; z-index: 4; align-items: center; gap: 6px; color: #fff; font-size: 14px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.4); padding: 8px 4px; }
+.story-activity { display: none; position: absolute; left: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); z-index: 4; align-items: center; gap: 6px; color: #fff; font-size: 14px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.4); padding: 8px 4px; }
 .story-activity .ic { width: 22px; height: 22px; }
 #story.mine .reply { display: none; }
 #story.mine .story-activity { display: flex; }
@@ -441,7 +443,6 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 
 /* ---- css/75-people.css ---- */
 /* Followers / following lists. */
-.stats button { display: block; }
 .people-tabs { margin-top: 0; border-bottom: 1px solid #efefef; flex-shrink: 0; }
 .people-tabs .tab { font-size: 14px; font-weight: 600; color: #737373; }
 .people-tabs .tab.active { color: #000; }
@@ -460,7 +461,7 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
 @media (display-mode: standalone) {
   .status { display: none; }
   .app { max-width: none; }
-  .screen { top: env(safe-area-inset-top, 0px); bottom: env(safe-area-inset-bottom, 0px); }
+  .screen { top: env(safe-area-inset-top, 0px); }   /* bottom: 10-shell.css */
   .progress { top: calc(env(safe-area-inset-top, 0px) + 10px); }
   .story-head { top: calc(env(safe-area-inset-top, 0px) + 20px); }
   .story-viewer .slide.full { top: env(safe-area-inset-top, 0px); }
@@ -743,25 +744,18 @@ button, .photo-wrap, .tap { touch-action: manipulation; }
  * Images are referenced by file name (without .jpg) from src/images/.
  *
  * Posts are referenced as "account/n", n = position in that account's grid (1-9).
+ * A profile's "lists" are its followers / following; yours (DATA.me) also set who you follow when the app opens.
  *
  * Story slide shapes:
  *   "full"    – a whole 9:16 story image
  *   "contain" – a square post shown on a blurred background
  */
 const DATA = {
-  home: "pilates.de.le.marais",           // the main profile (Home tab profile, favorites, etc.)
+  me: "myriam.sabbagh",                // you: the studio owner (her page is "your profile", see 22-myriam-sabbagh.js)
+  home: "pilates.de.le.marais",        // the studio (the Home tab's main profile)
   storyDuration: 5000,                 // ms per story slide
   startFeed: "following",              // the app opens on this feed: "following", "foryou" or "favorites"
-  profiles: {},
-  me: {
-    user: "myriam.sabbagh", handle: "myriam.sabbagh", name: "Myriam Sabbagh",   // you are the studio owner (see 22-myriam-sabbagh.js)
-    // Accounts you follow when the app opens (first two have pages; the rest are invented pilates & beauty accounts).
-    following: ["yasmin.mann", "pilates.de.le.marais", "studio.flow", "glow.skin.haifa", "reformer.haifa", "the.brow.room",
-                "move.with.maya", "skin.ritual.il", "mat.and.breath", "nails.by.rana", "core.club", "clean.beauty.notes",
-                "pilates.girls.il", "self.care.sunday", "claire.pilates.paris", "lashes.by.noura", "stretch.with.dana", "spa.days.nazareth"],
-    followers: ["yasmin.mann", "pilates.de.le.marais", "lina.khoury", "noa.levi", "dana.cohen", "shira.m", "tal.benami",
-                "move.with.maya", "maya.moves", "core.daily", "morning.moves", "fit.with.ana"]
-  }
+  profiles: {}
 };
 
 /* ---- data/10-accounts.js ---- */
@@ -805,7 +799,7 @@ DATA.accounts = {
   "self.care.sunday":    { name: "Self-care Sunday" }
 };
 
-/* ---- data/20-pilates-by-studio.js ---- */
+/* ---- data/20-pilates-de-le-marais.js ---- */
 DATA.profiles["pilates.de.le.marais"] = {
   user: "pilates.de.le.marais",
   stats: { posts: "127", followers: "12.4K", following: "318" },
@@ -996,6 +990,14 @@ DATA.profiles["myriam.sabbagh"] = {
   },
   followedBy: { names: "claire.martin, camille.r", faces: ["claire.martin", "camille.r"], others: 41 },
   tabs: ["posts", "tagged"],
+  // You follow these when the app opens (the first two have pages; the rest are invented pilates & beauty accounts).
+  lists: {
+    following: ["yasmin.mann", "pilates.de.le.marais", "studio.flow", "glow.skin.haifa", "reformer.haifa", "the.brow.room",
+                "move.with.maya", "skin.ritual.il", "mat.and.breath", "nails.by.rana", "core.club", "clean.beauty.notes",
+                "pilates.girls.il", "self.care.sunday", "claire.pilates.paris", "lashes.by.noura", "stretch.with.dana", "spa.days.nazareth"],
+    followers: ["yasmin.mann", "pilates.de.le.marais", "lina.khoury", "noa.levi", "dana.cohen", "shira.m", "tal.benami",
+                "move.with.maya", "maya.moves", "core.daily", "morning.moves", "fit.with.ana"]
+  },
   highlightTime: "",
   highlights: [
     { title: "Studio",  cover: "myriam-hl-studio",  stories: ["myriam-story-studio"],  times: ["3h"] },
@@ -1037,7 +1039,6 @@ DATA.profiles["myriam.sabbagh"] = {
 
 /* ---- data/30-feed.js ---- */
 DATA.feed = {
-  title: "For you",
   // Oldest slide first, as Instagram plays them.
   stories: [
     // Your own story (shown as "Your story" at the start of the row).
@@ -1183,7 +1184,7 @@ function replay(el, cls) {
 const pop = (el) => replay(el, "pop");
 
 /* ---------- content lookups ---------- */
-const ME = DATA.me.user;
+const ME = DATA.me;                  // you (Myriam Sabbagh); PROFILES[ME] is your page
 const HOME = DATA.home;
 const PROFILES = DATA.profiles;
 const { feed } = DATA;
@@ -1206,7 +1207,7 @@ const liked = new Set(posts.flatMap((p, i) => (p.likedByMe ? [i] : [])));
 const saved = new Set();
 const likedComments = new Set();     // "postId:commentIndex"
 const seenStories = new Set();       // feed story indexes already watched
-const following = new Set(DATA.me.following || []);   // accounts you follow
+const following = new Set(PROFILES[ME].lists.following);   // accounts you follow
 const favorites = new Set();         // accounts added to Favorites
 const hiddenPosts = new Set();       // posts marked "Not interested"
 const notify = { posts: false, stories: false, reels: false, live: false };
@@ -1639,13 +1640,16 @@ function hidePost(i) {
 
 function renderFeed() {
   $("#feedTitle").textContent = FEED_MODES[feedMode];
+  // "Your story" comes first: it plays your own story if you have one, else it's the "+" button.
+  const mine = feed.stories.findIndex((s) => s.user === ME);
+  const ring = (k) => `ring${seenStories.has(k) ? " seen" : ""}`;
   $("#feedStories").innerHTML =
-    (activeStory(ME)
-      ? `<button class="story-item your-story" data-my-story aria-label="Your story"><span class="ring${seenStories.has("me") ? " seen" : ""}">${avatar(ME)}</span><span class="name">Your story</span></button>`
+    (mine >= 0
+      ? `<button class="story-item your-story" data-feed-story="${mine}" aria-label="Your story"><span class="${ring(mine)}">${avatar(ME)}</span><span class="name">Your story</span></button>`
       : `<button class="story-item your-story" aria-label="Your story"><span class="ring none">${avatar(ME)}<span class="plus">+</span></span><span class="name">Your story</span></button>`) +
     feed.stories.map((s, k) => s.user === ME ? "" : `
-    <button class="story-item" data-feed-story="${k}">
-      <span class="ring${seenStories.has(k) ? " seen" : ""}">${avatar(s.user)}</span>
+    <button class="story-item" data-feed-story="${k}" data-user="${esc(s.user)}">
+      <span class="${ring(k)}">${avatar(s.user)}</span>
       <span class="name">${esc(s.user)}</span>
     </button>`).join("");
 
@@ -1681,6 +1685,19 @@ function setFeedMode(mode) {
 /* ---- js/51-profile.js ---- */
 /* A profile screen (any account in DATA.profiles), its menus and following. */
 
+/* Parts shared by a profile and your own page (56-me.js). */
+// posts / followers / following; the two counts open the lists.
+function statsHTML(pr) {
+  const s = pr.stats, mine = pr.user === ME ? " data-mine" : "";
+  return `<div><b>${esc(s.posts)}</b><span>posts</span></div>` +
+    ["followers", "following"].map((k) => `<button data-people="${k}"${mine}><b>${esc(s[k])}</b><span>${k}</span></button>`).join("");
+}
+// Highlight circles; each plays its stories.
+const highlightsHTML = (pr) => pr.highlights.map((h, k) => `
+    <button class="hl" data-highlight="${k}" data-user="${esc(pr.user)}">
+      <span class="ring"><img class="avatar-img" src="${img(h.cover)}" alt=""></span>${esc(h.title)}
+    </button>`).join("");
+
 // Name, lines (icon / bold / @mention), tagline and link of a profile's bio.
 function bioHTML(b) {
   const line = (l) => l.mention ? `<button class="mention" data-go-profile="${esc(l.mention)}">${esc(l.text)}</button>`
@@ -1693,23 +1710,19 @@ function bioHTML(b) {
 
 function renderProfile(user = profile.user) {
   profile = PROFILES[user];
-  const pr = profile, b = pr.bio, f = pr.followedBy, s = pr.stats;
+  const pr = profile, f = pr.followedBy;
   $$("[data-bind=user]").forEach((el) => (el.textContent = pr.user));
   $("#profile .handle").innerHTML = `<span>${esc(pr.user)}</span>${verified(pr.user)}${icon("chevron", "sm")}`;
   $("#profAvatar").innerHTML = avatar(pr.user);
+  $("#profAvatar").dataset.storyOf = pr.user;
   $("#profAvatar").classList.toggle("has-story", !!activeStory(pr.user));
-  $("#profStats").innerHTML = `<div><b>${esc(s.posts)}</b><span>posts</span></div>` +
-    [[s.followers, "followers"], [s.following, "following"]]
-      .map(([n, label]) => `<button data-people="${label}"><b${label === "followers" ? ' id="followerCount"' : ""}>${esc(n)}</b><span>${label}</span></button>`).join("");
-  $("#profBio").innerHTML = bioHTML(b);
+  $("#profStats").innerHTML = statsHTML(pr);
+  $("#profBio").innerHTML = bioHTML(pr.bio);
   $("#profFollowed").innerHTML = `
     ${f.image ? `<img src="${img(f.image)}" alt="">` : `<span class="mini-avatars">${(f.faces || []).map((u) => avatar(u)).join("")}</span>`}
     <p>Followed by <b>${esc(f.names)}</b><br>and <b>${f.others} others</b></p>
     <button class="icon-btn" data-share-profile aria-label="Share profile">${icon("share", "md")}</button>`;
-  $("#profHighlights").innerHTML = pr.highlights.map((h, k) => `
-    <button class="hl" data-highlight="${k}">
-      <span class="ring"><img class="avatar-img" src="${img(h.cover)}" alt=""></span>${esc(h.title)}
-    </button>`).join("");
+  $("#profHighlights").innerHTML = highlightsHTML(pr);
   const tabs = pr.tabs || ["posts", "reels", "tagged"];
   $$("#profile .tab").forEach((tb) => (tb.hidden = !tabs.includes(tb.dataset.tab)));
   showSuggested(false);
@@ -1830,8 +1843,9 @@ function notifySheet() {
 }
 
 // Small panel for accounts that have no profile in DATA.profiles.
+// Accounts without a page: a small panel with Follow / Message.
 function openUser(u) {
-  if (PROFILES[u]) return router.go("profile", null, u);
+  if (u === ME || PROFILES[u]) return openProfile(u);
   const chat = DATA.chats.find((c) => c.user === u), on = following.has(u);
   sheet.custom(u, `
     <div class="about">${avatar(u, "big")}<b>${esc(u)}</b><p>${esc(account(u).name || (chat ? chat.active : "Suggested for you"))}</p>
@@ -1914,7 +1928,7 @@ const lastLine = (c) => { const m = c.messages[c.messages.length - 1]; return m 
 function updateUnread() { $$("[data-unread]").forEach((b) => (b.textContent = unread.size || "")); }
 
 function renderInbox(filter = "") {
-  $$("[data-bind=me]").forEach((el) => (el.textContent = DATA.me.handle));
+  $$("[data-bind=me]").forEach((el) => (el.textContent = ME));
   const q = filter.trim().toLowerCase();
   $("#chatList").innerHTML = DATA.chats.filter((c) => c.user.includes(q)).map((c) => `
     <button class="chat-row${unread.has(c.user) ? " unread" : ""}" data-chat="${esc(c.user)}">
@@ -1994,8 +2008,8 @@ onShow.activity = renderActivity;
 let meTab = "grid";
 
 function renderMe() {
-  const pr = PROFILES[ME], s = pr.stats;
-  $$("[data-bind=me]").forEach((el) => (el.textContent = DATA.me.handle));
+  const pr = PROFILES[ME];
+  $$("[data-bind=me]").forEach((el) => (el.textContent = ME));
   const savedList = [...saved];
   const tile = (i) => `<button data-open-post="${i}" aria-label="Open post ${i + 1}"><img src="${img(posts[i].image)}" alt=""></button>`;
   const tab = (k, ic, label) => `<button class="tab${meTab === k ? " active" : ""}" data-me-tab="${k}" role="tab" aria-label="${label}">${ic}</button>`;
@@ -2005,12 +2019,11 @@ function renderMe() {
       ? `<div class="grid">${savedList.map(tile).join("")}</div>`
       : `<div class="empty-state">${icon("bookmark", "big")}<b>Save what you love</b><span>Tap the bookmark on any post to save it here. Only you can see what you've saved.</span></div>`;
   $("#meBody").innerHTML = `
-    <div class="prof-head"><button class="prof-avatar${activeStory(ME) ? " has-story" : ""}" id="meAvatar" aria-label="Open your story">${avatar(ME)}</button>
-      <div class="stats"><div><b>${esc(s.posts)}</b><span>posts</span></div><button data-people="followers" data-mine><b>${esc(s.followers)}</b><span>followers</span></button><button data-people="following" data-mine><b>${esc(s.following)}</b><span>following</span></button></div></div>
+    <div class="prof-head"><button class="prof-avatar${activeStory(ME) ? " has-story" : ""}" id="meAvatar" data-story-of="${ME}" aria-label="Open your story">${avatar(ME)}</button>
+      <div class="stats">${statsHTML(pr)}</div></div>
     <div class="bio">${bioHTML(pr.bio)}</div>
     <div class="prof-buttons"><button class="btn" data-edit-profile>Edit profile</button><button class="btn" data-share-profile>Share profile</button></div>
-    <div class="highlights">${pr.highlights.map((h, k) => `
-      <button class="hl" data-my-highlight="${k}"><span class="ring"><img class="avatar-img" src="${img(h.cover)}" alt=""></span>${esc(h.title)}</button>`).join("")}
+    <div class="highlights">${highlightsHTML(pr)}
       <button class="hl" data-create><span class="ring new" aria-hidden="true">+</span>New</button></div>
     <div class="tabs" role="tablist">${tab("grid", icon("grid", "solid md"), "Your posts")}${tab("saved", icon("bookmark"), "Saved")}</div>
     ${body}`;
@@ -2029,10 +2042,11 @@ function settingsMenu() {
 /* Followers / following lists: a profile's (#people) and your own (#mypeople). Tap the counts. */
 let peopleTab = "following";
 
-// Your own lists: the "following" list is the order in DATA.me plus anyone you followed since.
-function myLists() {
-  const base = DATA.me.following || [];
-  return { following: [...base, ...[...following].filter((u) => !base.includes(u))], followers: DATA.me.followers || [] };
+// A profile's lists; yours also show anyone you followed since the app opened.
+function listsOf(pr) {
+  const lists = pr.lists || { followers: [], following: [] };
+  if (pr.user !== ME) return lists;
+  return { ...lists, following: [...lists.following, ...[...following].filter((u) => !lists.following.includes(u))] };
 }
 
 function openPeople(tab, mine) {
@@ -2044,8 +2058,7 @@ function openPeople(tab, mine) {
 
 function renderPeople(mine) {
   const scr = $(mine ? "#mypeople" : "#people");
-  const src = mine ? { user: DATA.me.handle, lists: myLists(), stats: PROFILES[ME].stats } : profile;
-  const lists = src.lists || { followers: [], following: [] };
+  const src = mine ? PROFILES[ME] : profile, lists = listsOf(src);
   $$("[data-bind=user]", scr).forEach((el) => (el.textContent = src.user));
   $$("[data-people-tab]", scr).forEach((b) => {
     const k = b.dataset.peopleTab, on = k === peopleTab;
@@ -2058,7 +2071,7 @@ function renderPeople(mine) {
     const me = u === ME, on = following.has(u);
     const btn = me ? "" : `<button class="btn${on ? "" : " primary"} follow-btn" data-follow-toggle="${esc(u)}">${on ? "Following" : "Follow"}</button>`;
     return `<div class="person">
-      <button class="person-who" data-person="${esc(me ? ME : u)}">${avatar(u)}<span><b>${esc(me ? DATA.me.handle : u)}${verified(u)}</b><small>${esc(me ? DATA.me.name : displayName(u))}</small></span></button>${btn}
+      <button class="person-who" data-person="${esc(u)}">${avatar(u)}<span><b>${esc(u)}${verified(u)}</b><small>${esc(displayName(u))}</small></span></button>${btn}
     </div>`;
   }).join("") || `<p class="no-results">${q ? `No results for "${esc(q)}"` : "No accounts yet"}</p>`;
 }
@@ -2112,22 +2125,19 @@ const CLICK = [
   ["[data-share], [data-share-profile]", () => sheet.share()],
   [".more-btn",            (t, i, el) => { $(".caption", el).classList.remove("clamp"); t.remove(); }],
   ["[data-tab]",           (t) => renderTab(t.dataset.tab)],
-  ["[data-highlight]",     (t) => { const h = profile.highlights[+t.dataset.highlight]; playStory(t, profile.user, highlightSlides(h, profile), h.title); }],
-  ["#profAvatar",          (t) => { const s = activeStory(profile.user); playStory(t, profile.user, s ? s.slides : allHighlightSlides(profile.user)); }],
+  ["[data-highlight]",     (t) => { const pr = PROFILES[t.dataset.user], h = pr.highlights[+t.dataset.highlight]; playStory(t, pr.user, highlightSlides(h, pr), h.title); }],
+  ["[data-story-of]",      (t) => { const u = t.dataset.storyOf, s = activeStory(u); playStory(t, u, s ? s.slides : allHighlightSlides(u)); }],
   ["[data-feed-story]",    (t) => {
     const k = +t.dataset.feedStory, s = feed.stories[k];
     seenStories.add(k); $(".ring", t).classList.add("seen");
     playStory(t, s.user, s.slides || allHighlightSlides(s.user));
   }],
-  ["[data-my-story]",      (t) => { seenStories.add("me"); $(".ring", t).classList.add("seen"); playStory(t, ME, activeStory(ME).slides); }],
   [".your-story",          () => toast("Story camera isn't available here")],
-  ["[data-my-highlight]",  (t) => { const pr = PROFILES[ME], h = pr.highlights[+t.dataset.myHighlight]; playStory(t, ME, highlightSlides(h, pr), h.title); }],
-  ["#meAvatar",            (t) => { const s = activeStory(ME); playStory(t, ME, s ? s.slides : allHighlightSlides(ME)); }],
   ["[data-bio-link]",      () => toast("Links open outside the app")],
   ["[data-people]",        (t) => openPeople(t.dataset.people, t.hasAttribute("data-mine"))],
   ["[data-people-tab]",    (t) => { peopleTab = t.dataset.peopleTab; renderPeople(currentPeopleIsMine()); }],
   ["[data-follow-toggle]", (t) => setFollowing(t.dataset.followToggle, !following.has(t.dataset.followToggle))],
-  ["[data-person]",        (t) => (t.dataset.person === ME ? router.go("me") : openUser(t.dataset.person))],
+  ["[data-person]",        (t) => openProfile(t.dataset.person)],
   ["#followBtn",           () => {
     setFollowing(profile.user, !following.has(profile.user));
     if (following.has(profile.user)) toast(`You're now following ${profile.user}`);
