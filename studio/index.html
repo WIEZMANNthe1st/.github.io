@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Pilates De Le Marais</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Bellefair&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffefb,#10201a);--ink:light-dark(#1d3229,#f1ebe0);--soft:light-dark(#54665d,#b3c2b9);--sand:light-dark(#f3e8da,#1d3329);--line:light-dark(#cfd8d1,#35503f);--star:light-dark(#8a5a26,#e0b483);--green:#21463a;--gold:#d8a878;--card:light-dark(#fff,#162a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bellefair,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,50px)}h3{font-size:27px}p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(48px,7vw,92px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button,.btn{font:600 16px Assistant,Arial,sans-serif;min-height:44px;cursor:pointer;border-radius:99px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 24px;background:var(--gold);color:#1d2f26;text-decoration:none;border:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.note{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:5;background:var(--green);color:#fbf6ec;padding:8px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:22px}
+.logo{font:25px Bellefair,Georgia,serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap}
+nav{display:flex;gap:22px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:760px){nav{display:none}}
+.hero{background:var(--green);color:#fbf6ec;padding:0 max(5vw,16px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,4vw,56px);align-items:end}
+.hero .txt{align-self:center;padding-block:40px}
+.hero h1{font-size:clamp(44px,6vw,76px)}.hero p{margin:18px 0 28px;font-size:19px;color:#dfe6de}
+.hero svg{display:block;width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.ghost{background:none;color:inherit;border:1px solid #8ba598}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);gap:0}.hero .txt{padding-block:32px 12px}}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.filters button,.days button{background:none;color:var(--ink);border:1px solid var(--line);padding:0 18px}
+[aria-pressed=true]{background:var(--green)!important;color:#fff!important;border-color:var(--gold)!important}
+.grid{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.grid th{font-weight:700;padding:12px 4px;font-size:15px}.grid td,.grid tbody th{border-top:1px solid var(--line);height:98px}.grid td{border-inline-start:1px solid var(--line);padding:0;text-align:center;color:var(--soft)}
+.c{width:100%;height:100%;min-height:97px;border:0;border-radius:0;background:var(--card);color:var(--ink);padding:8px 5px;font-size:15px;line-height:1.25}
+.c small{display:block;font:400 14px Assistant,Arial;margin-top:5px;color:var(--soft)}
+.m{background:var(--sand)}.m small{color:var(--star);font-weight:700}.c:hover{box-shadow:inset 0 0 0 2px var(--star)}.off{opacity:.18}
+.days{display:none;gap:6px;overflow-x:auto;padding:4px 4px 12px}.days button{flex:none}
+#list{display:none}#list .c{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:0 12px;text-align:start;min-height:70px;height:auto;padding:12px 16px;border-top:1px solid var(--line);font-size:17px}#list small{grid-column:2;font-size:15px}#list b{grid-row:1/3;font-size:15px}#list p{padding:20px 0;color:var(--soft)}
+@media(max-width:860px){.grid{display:none}.days{display:flex}#list{display:block}}
+dialog{border:0;border-radius:20px;padding:30px;width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink)}dialog::backdrop{background:#0b1a14b0}
+dialog p{margin:10px 0}dialog .acts{margin-top:22px}#x{background:none;border:1px solid var(--line);color:inherit;padding:0 20px}
+
+#tarifs{background:var(--green);color:#fbf6ec}#tarifs .note{color:#fbf6ec;border:1px dashed var(--gold);border-radius:12px;padding:10px 16px;margin:18px 0 30px;max-width:none;display:inline-block}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,6vw,90px)}.pr h3{padding-bottom:12px;margin-top:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid #4d6f62;padding:16px 0}.row small{display:block;color:#c9d6cd;font-size:15px}.row strong{font:400 36px Bellefair,Georgia,serif;white-space:nowrap;flex:none}
+@media(max-width:760px){.pr{grid-template-columns:minmax(0,1fr)}}
+
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px;margin-top:34px}
+.team article svg{display:block;width:100%;background:var(--sand);border-radius:200px 200px 16px 16px}.team h3{margin:16px 0 2px}.team p{font-size:16px}
+.team .lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,64px);align-items:center}.lead svg{max-height:420px}.lead h3{font-size:40px}.lead p{font-size:17px;margin-top:8px}
+.team button{background:none;border:0;padding:0;color:var(--star);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.team .lead{grid-template-columns:minmax(0,1fr);gap:0}}
+
+#infos{background:var(--sand)}.inf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:32px 0}.inf h3{margin-bottom:8px}
+@media(max-width:760px){.inf{grid-template-columns:minmax(0,1fr);gap:24px}}
+footer{background:var(--green);color:#dfe6de;padding:28px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style></head><body>
+<header><div class="in"><a class="logo" href="#accueil">Pilates De Le Marais</a>
+<nav><a href="#planning">Planning</a><a href="#tarifs">Tarifs</a><a href="#equipe">Enseignantes</a><a href="#infos">Infos pratiques</a></nav>
+<a class="btn ghost" style="padding:8px 18px" href="../pilates/">Instagram</a></div></header>
+<main>
+<section class="hero" id="accueil"><div class="in">
+<div class="txt"><h1>Pilates De Le Marais</h1>
+<p>Reformer et matwork rue des Rosiers, à Paris. 28 cours par semaine, du lundi au dimanche, avec cinq enseignantes.</p>
+<div class="acts"><a class="btn" href="#planning">Voir le planning</a><a class="btn ghost" href="#tarifs">Voir les tarifs</a></div></div>
+<svg viewBox="0 0 700 560" role="img" aria-label="Pilates reformer, Paris">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c79c"/><stop offset="1" stop-color="#fbeedb"/></linearGradient>
+<clipPath id="arch"><path d="M130 440V220a220 200 0 0 1 440 0V440z"/></clipPath>
+<g id="leaf"><path d="M0 0C14-20 42-22 62-6 42 10 16 14 0 0z"/></g></defs>
+<path d="M112 440V220a238 218 0 0 1 476 0V440z" fill="#c4935f"/>
+<g clip-path="url(#arch)"><path fill="url(#sky)" d="M0 0h700v440H0z"/><circle cx="440" cy="135" r="42" fill="#fff6e6"/>
+<path d="M100 290h60l12-34h90l12 34h70v-22h22v22h50l14-40h110l14 40h60v160H100z" fill="#b9b9ad"/>
+<path d="M186 256v-26h34v26M452 250v-30h40v30" fill="#a98a70"/><path d="M191 230v-10h7v10m8 0v-10h7v10M458 220v-10h8v10m10 0v-10h8v10" fill="#b5673f"/>
+<path d="M100 345l16-44h130l18 44h60l16-52h120l18 52h100v110H100z" fill="#74897f"/><path d="M100 345h500v110H100z" fill="#f0dfc6"/>
+<path d="M145 344v-24a11 11 0 0 1 22 0v24zm52 0v-24a11 11 0 0 1 22 0v24zm165 0v-28a12 12 0 0 1 24 0v28zm54 0v-28a12 12 0 0 1 24 0v28z" fill="#f7e3bd"/>
+<path d="M150 366h22v50h-22zm55 0h22v50h-22zm55 0h22v50h-22zm55 0h22v50h-22zm55 0h22v50h-22zm55 0h22v50h-22zm55 0h22v50h-22zm55 0h22v50h-22z" fill="#8ea297"/>
+<path d="M350 0v440M130 215h440" stroke="#c4935f" stroke-width="9"/></g>
+<path d="M0 440h700v120H0z" fill="#d9b88f"/><path d="M0 440h700v9H0z" fill="#a97a4b"/><path d="M180 449h340l70 111H120z" fill="#ecd2ad"/>
+<ellipse cx="350" cy="532" rx="300" ry="13" fill="#a97a4b" opacity=".55"/>
+<path d="M88 478v52M612 478v52M350 482v48" stroke="#7a4f2b" stroke-width="17"/>
+<path d="M62 456h576v28H62z" fill="#a66e3f"/><path d="M62 456h576v8H62z" fill="#d49a63"/>
+<path d="M96 460V384h-14M96 384h22" stroke="#e9e6dc" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M78 384h42" stroke="#1b332a" stroke-width="16" stroke-linecap="round"/>
+<path d="M118 451h112" stroke="#8d938c" stroke-width="7" stroke-dasharray="5 4"/>
+<path d="M230 432h290v24H230z" fill="#1b332a"/><path d="M230 432h290v7H230z" fill="#476b5c"/><path d="M500 432v-26" stroke="#1b332a" stroke-width="16" stroke-linecap="round"/>
+<path d="M616 460V330" stroke="#e9e6dc" stroke-width="9" stroke-linecap="round"/><circle cx="616" cy="334" r="10" fill="#c4935f"/>
+<path d="M616 334L243 214" stroke="#fff8ea" stroke-width="4"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M330 407L243 214" stroke="#b9764c" stroke-width="25"/><path d="M243 214l-16-20" stroke="#b9764c" stroke-width="15"/>
+<path d="M338 409L272 262" stroke="#7b3d2c" stroke-width="34"/><path d="M342 410h96" stroke="#7b3d2c" stroke-width="43"/><path d="M398 408h58" stroke="#e8c9a3" stroke-width="43"/><path d="M455 414h28" stroke="#c98a5f" stroke-width="17"/><path d="M446 406l-66 18h-46" stroke="#d89a6e" stroke-width="15"/></g>
+<circle cx="500" cy="409" r="22" fill="#d89a6e"/><path d="M488 390a24 24 0 1 1 6 42c14-10 12-28-6-42z" fill="#3a221a"/><circle cx="527" cy="418" r="11" fill="#3a221a"/>
+<g fill="#7f9f8c"><path d="M700 40C640 60 596 110 584 190" stroke="#5f7f6d" stroke-width="4" fill="none"/><use href="#leaf" transform="translate(668 54) rotate(200)"/><use href="#leaf" transform="translate(642 74) rotate(70)"/><use href="#leaf" transform="translate(622 96) rotate(190)"/><use href="#leaf" transform="translate(602 130) rotate(60)"/><use href="#leaf" transform="translate(588 170) rotate(110)"/></g>
+</svg></div></section>
+
+<section class="band" id="planning"><div class="in"><h2>Planning de la semaine</h2>
+<p style="margin-top:12px">Touchez un cours pour voir les détails. Les cours marqués ★ sont donnés par Myriam, la fondatrice.</p>
+<div class="filters" id="filters"></div><div class="days" id="days"></div><div id="list"></div><table class="grid" id="grid"></table></div></section>
+
+<section class="band" id="tarifs"><div class="in"><h2>Tarifs</h2>
+<p class="note">Tarifs d’exemple, à remplacer par ceux du studio avant la mise en ligne.</p><div class="pr" id="prices"></div></div></section>
+
+<section class="band" id="equipe"><div class="in"><h2>Nos enseignantes</h2><div class="team" id="team"></div></div></section>
+
+<section class="band" id="infos"><div class="in"><h2>Infos pratiques</h2><div class="inf">
+<div><h3>Adresse</h3><p>Rue des Rosiers, 75004 Paris</p></div>
+<div><h3>Réservation</h3><p>Tous les cours sont sur réservation uniquement, par message sur Instagram.</p></div>
+<div><h3>Sur place</h3><p>Tapis et serviettes sont fournis par le studio.</p></div></div>
+<a class="btn" href="../pilates/">Réserver un cours</a> <a class="btn" style="background:var(--green);color:#fff" href="../pilates/">Suivre sur Instagram</a></div></section>
+</main>
+<footer><div class="in"><span>Pilates De Le Marais, Paris</span><span>Myriam Sabbagh, fondatrice et propriétaire</span><a href="../pilates/"><bdi>@pilates.de.le.marais</bdi></a></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><h3 id="dt"></h3><p id="dw"></p><p id="dd"></p><div class="acts"><a class="btn" href="../pilates/">Réserver un cours</a><button id="x" type="button">Fermer</button></div></dialog>
+
+<script>{
+const $=i=>document.getElementById(i);
+const DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const TEAM=['Myriam','Anne','Marie','Mona','Lina'];
+// Planning : une ligne par horaire, sept jours (lundi à dimanche). "Cours|Enseignante", vide = pas de cours
+const PLAN=[
+['08:30–09:30','Reformer Débutant|Myriam','Matwork Fondamental|Anne','Reformer Flow|Myriam','Matwork & Petit Matériel|Marie','Reformer Intermédiaire|Myriam','',''],
+['10:00–11:00','Matwork Tous Niveaux|Lina','Reformer Sculpt|Myriam','Matwork Doux & Dos|Mona','Reformer Dynamique|Myriam','Pilates Stretching|Anne','Reformer Signature|Myriam','Reformer Morning Flow|Myriam'],
+['11:30–12:30','','','','','','Matwork Tous Niveaux|Mona','Matwork & Respiration|Lina'],
+['12:30–13:30','Reformer Express|Marie','Reformer Express|Myriam','Matwork Express|Anne','Reformer Express|Myriam','Matwork & Gainage|Marie','',''],
+['17:30–18:30','Matwork Intermédiaire|Mona','Reformer Débutant|Lina','Reformer Intermédiaire|Marie','Matwork Flow|Anne','Reformer Détox|Lina','',''],
+['18:45–19:45','Reformer Signature|Myriam','Pilates Prénatal|Mona','Reformer Sculpt|Myriam','Reformer Intermédiaire|Myriam','','','']];
+// Tarifs d'exemple : modifier ici
+const PRICES=[
+{t:'Matwork et Pilates',r:[['Cours à l’unité','',25],['Carnet de 10 cours','22 € le cours',220]]},
+{t:'Reformer',r:[['Cours à l’unité','',38],['Carnet de 10 cours','34 € le cours',340]]},
+{t:'Pour commencer',r:[['Cours découverte','Matwork ou Reformer, une fois par personne',20],['Cours particulier','Une heure, sur rendez-vous',95]]},
+{t:'Abonnements mensuels',r:[['Matwork illimité','Matwork et Pilates',139],['Tout illimité','Reformer, Matwork et Pilates',229]]}];
+const POSE={ // [membres arrière, jambes, buste, bras, tête]
+Myriam:['M62 176L132 118','M126 196L58 108','M126 196L170 128','M166 134L100 120',[180,102]],
+Anne:['M44 200h1','M118 170L40 200','M118 170L176 148','M174 150V202',[196,136]],
+Marie:['M44 200h1','M122 150L76 148L70 202','M122 150L176 192','M176 198H112',[196,194]],
+Mona:['M44 200h1','M128 196L60 160','M128 196L172 178','M166 182L104 172',[190,164]],
+Lina:['M44 200h1','M118 196H40','M118 196Q160 192 172 146','M170 152L186 202',[178,122]]};
+const pose=n=>{const p=POSE[n];return `<svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="112" r="78" fill="#d8a878" opacity=".45"/><path d="M0 211h240v29H0z" fill="#21463a"/><path d="M22 207h196" stroke="#7f9f8c" stroke-width="8" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${p[1]}" stroke="#7b3d2c" stroke-width="18"/><path d="${p[2]}" stroke="#2f6351" stroke-width="24"/><path d="${p[3]}" stroke="#c98a5f" stroke-width="10"/></g><circle cx="${p[4][0]}" cy="${p[4][1]}" r="14" fill="#c98a5f"/><path d="M${p[4][0]-14} ${p[4][1]}a14 14 0 0 1 28 0q-14-9-28 0z" fill="#3a221a"/><circle cx="${p[4][0]+3}" cy="${p[4][1]-17}" r="7" fill="#3a221a"/></svg>`};
+let F='all',D=(new Date().getDay()+6)%7;
+const C=[];PLAN.forEach((r,t)=>r.slice(1).forEach((s,d)=>{if(s){const [n,w]=s.split('|');C.push({n,w,t:r[0],s:t,d,k:n.split(' ')[0]})}}));
+const hit=c=>F==='all'||c.k===F||c.w===F;
+const btn=(c,h='')=>`<button type="button" class="c${c.w==='Myriam'?' m':''}${hit(c)?'':' off'}" data-c="${C.indexOf(c)}">${h}<span>${c.n}</span><small>${c.w}${c.w==='Myriam'?' ★':''}</small></button>`;
+function sched(){
+ const f=[['all','Tous'],['Reformer','Reformer'],['Matwork','Matwork'],['Pilates','Stretching et prénatal'],...TEAM.map(n=>[n,n])];
+ $('filters').innerHTML=f.map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===F}">${t}</button>`).join('');
+ $('days').innerHTML=DAYS.map((t,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===D}">${t}</button>`).join('');
+ $('grid').innerHTML=`<thead><tr><th></th>${DAYS.map(d=>`<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${PLAN.map((r,t)=>`<tr><th scope="row">${r[0]}</th>${DAYS.map((_,d)=>{const c=C.find(c=>c.s===t&&c.d===d);return `<td>${c?btn(c):'–'}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+ $('list').innerHTML=C.filter(c=>c.d===D&&hit(c)).map(c=>btn(c,`<b>${c.t}</b>`)).join('')||'<p>Aucun cours de ce type ce jour-là. Choisissez un autre jour.</p>';
+}
+function all(){
+ $('prices').innerHTML=PRICES.map(g=>`<div><h3>${g.t}</h3>${g.r.map(r=>`<div class="row"><span>${r[0]}<small>${r[1]}</small></span><strong>${r[2]} €</strong></div>`).join('')}</div>`).join('');
+ $('team').innerHTML=TEAM.map(n=>{const m=n==='Myriam',cs=C.filter(c=>c.w===n),u=[...new Set(cs.map(c=>c.n))].join(', ');
+  return `<article class="${m?'lead':''}">${pose(n)}<div><h3>${m?'Myriam Sabbagh':n}</h3>${m?'<p>Fondatrice, propriétaire et directrice du studio. Elle assure environ 40 % des cours, tous sur Reformer.</p>':''}<p>${u}</p><button type="button" data-t="${n}">Voir ses ${cs.length} cours</button></div></article>`}).join('');
+ sched();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(s.f){F=s.f;sched();document.querySelector(`[data-f="${F}"]`).focus()}
+ else if(s.d){const x=$('days').scrollLeft;D=+s.d;sched();$('days').scrollLeft=x}
+ else if(s.t){F=s.t;if(!C.some(c=>c.d===D&&hit(c)))D=C.filter(hit).sort((a,b)=>a.d-b.d)[0].d;sched();$('planning').scrollIntoView()}
+ else if(s.c){const c=C[s.c];$('dt').textContent=c.n;$('dw').innerHTML=`${DAYS[c.d]}, ${c.t}<br>Avec ${c.w}`;
+  $('dd').textContent={Reformer:'Cours sur Reformer, la machine à ressorts et sangles.',Matwork:'Cours au sol, sur tapis. Tapis et serviette fournis.',Pilates:'Cours de Pilates. Tapis et serviette fournis.'}[c.k];$('dlg').showModal()}});
+$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+all();
+}</script></body></html>
