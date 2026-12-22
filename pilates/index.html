@@ -197,7 +197,8 @@ button.tag { font: inherit; padding: 0; vertical-align: baseline; text-align: in
 .bio .tagline { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 17px; display: flex; align-items: center; gap: 8px; }
 .bio .tagline .ic { color: #7a8f6a; stroke-width: 1.3; width: 18px; height: 20px; }
 .bio .mention { color: #00376b; font: inherit; padding: 0; text-align: left; }
-.bio-link { display: flex; align-items: center; gap: 5px; color: #00376b; font: inherit; font-weight: 600; padding: 1px 0 0; }
+.bio-link { display: flex; align-items: center; gap: 5px; color: #00376b; font: inherit; font-weight: 600; padding: 1px 0 0; text-decoration: none; min-width: 0; }
+.bio-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bio-link .ic { width: 15px; height: 15px; stroke-width: 2; }
 
 .prof-buttons { display: flex; gap: 6px; padding: 12px 14px 0; }
@@ -819,7 +820,8 @@ DATA.profiles["pilates.de.le.marais"] = {
       { icon: "reformer", text: "Reformer & Mat Pilates", bold: true },
       { icon: "people",   text: "Private and group classes" }
     ],
-    tagline: "Move. Breathe. Connect."
+    tagline: "Move. Breathe. Connect.",
+    link: { text: "claude.ai/code/artifact/8a19869a…", href: "https://claude.ai/code/artifact/8a19869a-ec5d-4d79-bec1-350f9ea08627" }
   },
   followedBy: { image: "followed-by", names: "move.with.maya, studio.flow", others: 12 },
   avatarStory: "About",
@@ -1729,7 +1731,15 @@ function bioHTML(b) {
   return (b.name ? `<div class="bio-name">${esc(b.name)}</div>` : "") +
     b.lines.map((l) => `<div class="row">${l.icon ? icon(l.icon) : ""}${line(l)}</div>`).join("") +
     (b.tagline ? `<div class="tagline">${esc(b.tagline)} ${icon("leaf")}</div>` : "") +
-    (b.link ? `<button class="bio-link" data-bio-link>${icon("link", "sm")}<span>${esc(b.link)}</span></button>` : "");
+    linkHTML(b.link);
+}
+// Bio link: "text" alone is for show; { text, href } opens the real page in a new tab.
+function linkHTML(link) {
+  if (!link) return "";
+  const { text, href } = typeof link === "string" ? { text: link } : link;
+  const inner = `${icon("link", "sm")}<span>${esc(text)}</span>`;
+  return href ? `<a class="bio-link" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`
+              : `<button class="bio-link" data-bio-link>${inner}</button>`;
 }
 
 function renderProfile(user = profile.user) {
