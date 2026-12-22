@@ -1,6 +1,6 @@
 // Offline support: serve the app from this version's cache. build.py fills in VERSION, so every
 // changed build installs a fresh copy, and the page (js/95-app-update.js) reloads itself once the new version takes over.
-const CACHE = "pilates-23159c72e1";
+const CACHE = "pilates-d04246c1f4";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
