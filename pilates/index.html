@@ -766,7 +766,7 @@ const DATA = {
 /* ---- data/10-accounts.js ---- */
 // Every account that appears anywhere. Accounts without "avatar" get a coloured initial.
 DATA.accounts = {
-  "pilates.and.dance": { avatar: "theo-avatar", location: "Tel Aviv", joined: "September 2018", name: "פילאטיס אנד דאנס" },
+  "pilates.and.dance": { avatar: "theo-avatar", location: "Tel Aviv", joined: "September 2018", name: "Or Dancer" },
   "myriam.sabbagh":    { avatar: "myriam-avatar", verified: true, location: "Paris - Lyon", joined: "May 2015", name: "Myriam Sabbagh" },
   "pilates.de.le.marais": { avatar: "studio-avatar", location: "Paris", joined: "March 2021", kind: "Pilates studio", name: "Pilates De Le Marais" },
   "yasmin.mann":       { avatar: "yasmin-avatar", verified: true, location: "Haifa", joined: "June 2016", name: "Yasmin Mann" },
@@ -1045,21 +1045,21 @@ DATA.profiles["myriam.sabbagh"] = {
 };
 
 /* ---- data/23-pilates-and-dance.js ---- */
-// Theo Marsh: a pilates coach in Tel Aviv (an invented account). He and Myriam follow each other;
+// Or Dancer: a pilates coach in Tel Aviv (an invented account). He and Myriam follow each other;
 // photos, captions and most comments come from the owner's own PDF.
 // They plan a workshop together in Tel Aviv (her studio is in Paris) and chat in English (see 40-social.js).
 DATA.profiles["pilates.and.dance"] = {
   user: "pilates.and.dance",
   stats: { posts: "342", followers: "891K", following: "287" },
   bio: {
-    name: "פילאטיס אנד דאנס",
+    name: "Or Dancer",
     lines: [
       { text: "Pilates coach · reformer & mat" },
       { text: "Strong spine, soft shoulders" },
       { text: "Tel Aviv 🇮🇱 · online classes" },
       { text: "Workshop with @myriam.sabbagh 26–29.12, Tel Aviv" }
     ],
-    link: "theomarsh.pilates/book"
+    link: "pilates.and.dance/book"
   },
   followedBy: { names: "myriam.sabbagh, studio.flow", faces: ["myriam.sabbagh", "studio.flow"], others: 23 },
   tabs: ["posts", "tagged"],
@@ -1079,7 +1079,7 @@ DATA.profiles["pilates.and.dance"] = {
   posts: [
     { image: "theo-post-1", likes: 48213, when: "2 hours ago", commentCount: 3,
       caption: "Strength, control and a deep backbend. Save this for your next session.",
-      comments: [["noa.fit", "וואו, איזה גשר מושלם!", "1h", 24], ["dana.moves", "אני חייבת לנסות את זה", "1h", 9], ["myriam.sabbagh", "Beautiful line, Theo 🤍", "50m", 61]] },
+      comments: [["noa.fit", "וואו, איזה גשר מושלם!", "1h", 24], ["dana.moves", "אני חייבת לנסות את זה", "1h", 9], ["myriam.sabbagh", "Beautiful line, Or 🤍", "50m", 61]] },
     { image: "theo-post-2", likes: 62847, when: "5 hours ago", commentCount: 3,
       caption: "Flexibility is built step by step. Start with step one today.",
       comments: [["maya.pilates", "החלום שלי להגיע לשפגט מלא", "4h", 17], ["shira.yoga", "תודה על ההסבר הברור", "4h", 6], ["alex.moves", "This is exactly what I needed!", "3h", 12]] },
@@ -1181,7 +1181,7 @@ DATA.chats = [
     auto: ["Parfait, I'll add it to the schedule 🤍", "The new towels arrived — they look beautiful ☀️", "Noted! I'll post it in the stories tonight.", "À demain au studio! 🌿"] },
   { user: "pilates.and.dance", active: "Active now", messages: [
       ["them", "Hi Myriam! Just got back to Tel Aviv. Thanks again for the call yesterday 🙏"],
-      ["me", "Thank you Theo! Everyone at the studio in Paris is so excited for 26–29 December."],
+      ["me", "Thank you Or! Everyone at the studio in Paris is so excited for 26–29 December."],
       ["them", "Me too. 8 of the 12 places are already gone 😮"],
       ["them", "Could we add a short mat session at the end of each day? Maybe 30 minutes?"]
     ],
