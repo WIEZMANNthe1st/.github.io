@@ -1,6 +1,6 @@
 // Offline support: serve the app from this version's cache. A new CACHE name installs a fresh copy,
 // and the page (see index.html) reloads itself once the new version takes over.
-const CACHE = "pilates-v29";
+const CACHE = "pilates-v30";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
