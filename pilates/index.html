@@ -431,6 +431,20 @@ button.tag { font: inherit; padding: 0; vertical-align: baseline; text-align: in
 .chat-input.typing .post-btn { display: block; }
 .chat-input.typing #chatHeart { display: none; }
 
+/* Hotel reservation card */
+.hotel-card { align-self: flex-start; width: 250px; max-width: 80%; flex: none; border: 1px solid #dbdbdb; border-radius: 18px; overflow: hidden; background: #fff; font-size: 14px; }
+.hotel-top { display: grid; gap: 2px; padding: 14px; background: linear-gradient(135deg, #f6d9a8, #e9a57c); color: #3b2415; }
+.hotel-top span { font-size: 28px; }
+.hotel-top b { font-size: 17px; }
+.hotel-top small { font-size: 13px; }
+.hotel-card dl { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 12px 14px 0; }
+.hotel-card dt { color: #666; font-size: 12px; }
+.hotel-card dd { margin: 2px 0 0; font-weight: 600; }
+.hotel-card p { margin: 10px 14px; line-height: 1.4; }
+.hotel-card button { display: block; width: 100%; min-height: 44px; border-top: 1px solid #dbdbdb; font-weight: 600; color: #0064c8; }
+.hotel-card button:disabled { color: #2b6b3f; }
+.chat-day { align-self: center; margin: 14px 0 8px; color: #666; font-size: 12px; }
+
 /* ---- css/73-activity.css ---- */
 /* Notifications. */
 .act-group { font-size: 16px; margin: 14px 16px 6px; }
@@ -1180,13 +1194,38 @@ DATA.chats = [
     ],
     auto: ["Parfait, I'll add it to the schedule 🤍", "The new towels arrived — they look beautiful ☀️", "Noted! I'll post it in the stories tonight.", "À demain au studio! 🌿"] },
   { user: "pilates.and.dance", active: "Active now", messages: [
+      // ["day", ...] is a date line between messages.
+      ["day", "28 Nov, 10:12"],
+      ["them", "Hi Myriam, I'm Or, I teach pilates in Tel Aviv. Your reformer class in the stories is beautiful 👏"],
+      ["me", "Hi Or! Thank you, that means a lot. I've been following your videos for a while 😊"],
+      ["them", "Really? That backbend one took me about 40 takes 😂"],
+      ["me", "Haha, it looks effortless! I'm showing it to my Thursday group."],
+      ["day", "6 Dec, 19:40"],
+      ["them", "I have an idea. I'm planning a workshop in Tel Aviv, 26–29 December: four days, reformer and mat, a small group of 12."],
+      ["them", "I'd love to invite you to teach it with me. Would you come? ☀️"],
+      ["me", "Wow, really? I would love to!"],
+      ["me", "Let me check the studio schedule and I'll tell you tomorrow."],
+      ["day", "7 Dec, 09:05"],
+      ["me", "Good morning! The team can cover my classes. I'm in 🎉"],
+      ["them", "Best news of the week! I'll start on the programme."],
+      ["day", "17 Dec, 16:30"],
+      ["them", "Registration opens tomorrow. Can I tag you in the post?"],
+      ["me", "Of course! And let's have a call on Monday to go over the programme."],
+      ["day", "Today, 11:20"],
       ["them", "Hi Myriam! Just got back to Tel Aviv. Thanks again for the call yesterday 🙏"],
-      ["me", "Thank you Or! Everyone at the studio in Paris is so excited for 26–29 December."],
-      ["them", "Me too. 8 of the 12 places are already gone 😮"],
-      ["them", "Could we add a short mat session at the end of each day? Maybe 30 minutes?"]
+      ["me", "Thank you Or! I'm so excited for 26–29 December. I hope Tel Aviv is as excited as I am 🤍"],
+      ["them", "Tel Aviv can't wait! 8 of the 12 places are already gone 😮"],
+      ["them", "Could we add a short mat session at the end of each day? Maybe 30 minutes?"],
+      ["me", "Yes, lovely idea!"],
+      ["them", "One more thing: does it matter to you where the hotel is?"],
+      ["me", "Not at all, anywhere is fine 😊"],
+      ["them", "Perfect, then this one is for you:"],
+      // A reservation card instead of text (an invented hotel).
+      ["them", { hotel: "Hotel Limonada", place: "Tel Aviv, near the beach", guest: "Myriam Sabbagh",
+                 checkIn: "Sat, 26 Dec", checkOut: "Tue, 29 Dec", nights: "3 nights · Breakfast included" }]
     ],
-    auto: ["Perfect, I'll update the programme and send it tonight.", "We have six reformers here. Should we split into two groups?",
-           "Great. I'll prepare the small balls and the resistance bands.", "Brilliant, see you in Tel Aviv! ☀️"] },
+    auto: ["Perfect, I'll update the programme and send it tonight.", "Brilliant, see you in Tel Aviv! ☀️",
+           "Great. I'll prepare the small balls and the resistance bands.", "We have six reformers here. Should we split into two groups?"] },
   { user: "yasmin.mann", active: "Active 5m ago", messages: [
       ["them", "One week to go!! 💍"],
       ["me", "Mabrouk!! So excited for you 🤍"],
@@ -2043,7 +2082,7 @@ onShow.reels = renderReels;
 const unread = new Set(DATA.unread);
 let chatUser = null, typingTimer = 0;
 
-const lastLine = (c) => { const m = c.messages[c.messages.length - 1]; return m ? (m[0] === "me" ? "You: " : "") + m[1] : "Say hi 👋"; };
+const lastLine = (c) => { const m = c.messages[c.messages.length - 1]; return m ? (m[0] === "me" ? "You: " : "") + (m[1].hotel ? "Sent a hotel reservation" : m[1]) : "Say hi 👋"; };
 function updateUnread() { $$("[data-unread]").forEach((b) => (b.textContent = unread.size || "")); }
 
 function renderInbox(filter = "") {
@@ -2062,12 +2101,24 @@ function getChat(u) {
   return c;
 }
 
+// A message is text, a date line ("day"), or a hotel reservation card you can accept.
+const hotelCard = (h, i) => `<div class="hotel-card">
+    <div class="hotel-top"><span aria-hidden="true">🌴</span><b>${esc(h.hotel)}</b><small>${esc(h.place)}</small></div>
+    <dl><div><dt>Check-in</dt><dd>${esc(h.checkIn)}</dd></div><div><dt>Check-out</dt><dd>${esc(h.checkOut)}</dd></div></dl>
+    <p>${esc(h.guest)}<br>${esc(h.nights)}</p>
+    <button data-hotel="${i}"${h.accepted ? " disabled" : ""}>${h.accepted ? "Accepted ✓" : "Accept"}</button>
+  </div>`;
+function acceptHotel(i) {
+  getChat(chatUser).messages[i][1].accepted = true;
+  sendChat("Accepted, merci beaucoup! 🤍");
+}
+
 function renderChat() {
   const c = getChat(chatUser);
   const meta = PROFILES[c.user] ? `${PROFILES[c.user].stats.followers} followers` : "You follow each other";
   $("#chatWho").innerHTML = `${avatar(c.user)}<span><b>${esc(c.user)}</b><small>${esc(c.active)}</small></span>`;
   $("#chatBody").innerHTML = `<div class="chat-intro">${avatar(c.user, "big")}<b>${esc(c.user)}</b><span>Instagram · ${meta}</span></div>` +
-    c.messages.map(([who, text]) => `<div class="bubble ${who}">${richText(text)}</div>`).join("");
+    c.messages.map(([who, m], i) => m.hotel ? hotelCard(m, i) : who === "day" ? `<div class="chat-day">${esc(m)}</div>` : `<div class="bubble ${who}">${richText(m)}</div>`).join("");
   $("#chatBody").scrollTop = $("#chatBody").scrollHeight;
 }
 onShow.chat = renderChat;
@@ -2255,6 +2306,7 @@ const CLICK = [
   }],
   [".your-story",          () => toast("Story camera isn't available here")],
   ["[data-bio-link]",      () => toast("Links open outside the app")],
+  ["[data-hotel]", (b) => acceptHotel(+b.dataset.hotel)],
   ["[data-people]",        (t) => openPeople(t.dataset.people, t.hasAttribute("data-mine"))],
   ["[data-people-tab]",    (t) => { peopleTab = t.dataset.peopleTab; renderPeople(currentPeopleIsMine()); }],
   ["[data-follow-toggle]", (t) => setFollowing(t.dataset.followToggle, !following.has(t.dataset.followToggle))],
