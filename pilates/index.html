@@ -2330,7 +2330,20 @@ window.IMAGES = {"followed-by": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQAB
 <script>
   // Register the offline worker only when served over http(s) from our own site.
   if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !/claude\.ai|claudeusercontent/.test(location.host)) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    const sw = navigator.serviceWorker;
+    const hadVersion = !!sw.controller;  // false on the very first visit: nothing to replace
+    let touched = false, reloading = false;
+    const reload = () => { if (!reloading) { reloading = true; location.reload(); } };
+    addEventListener("pointerdown", () => { touched = true; }, { once: true, capture: true });
+    // New version ready: show it now, or, if you are already using the app, when you next leave it.
+    sw.addEventListener("controllerchange", () => {
+      if (!hadVersion) return;
+      if (!touched || document.hidden) reload();
+      else document.addEventListener("visibilitychange", () => { if (document.hidden) reload(); });
+    });
+    sw.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+    }).catch(() => {});
   }
 </script>
 </body>

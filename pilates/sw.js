@@ -1,22 +1,17 @@
-// Offline support: serve the app from cache, refresh it in the background.
-const CACHE = "pilates-v26";
+// Offline support: serve the app from this version's cache. A new CACHE name installs a fresh copy,
+// and the page (see index.html) reloads itself once the new version takes over.
+const CACHE = "pilates-v27";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: "reload" skips the browser's HTTP cache, which could still hold the previous version.
+  const fresh = FILES.map((f) => new Request(f, { cache: "reload" }));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(fresh)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(
-    caches.match(e.request).then((hit) => {
-      const fresh = fetch(e.request).then((res) => {
-        if (res.ok) caches.open(CACHE).then((c) => c.put(e.request, res.clone()));
-        return res;
-      }).catch(() => hit);
-      return hit || fresh;
-    })
-  );
+  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
 });
