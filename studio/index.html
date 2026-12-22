@@ -22,7 +22,7 @@ header{position:sticky;top:0;z-index:5;background:var(--green);color:#fbf6ec;pad
 header .in{display:flex;align-items:center;gap:22px}
 .logo{font:25px Bellefair,Georgia,serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap}
 nav{display:flex;gap:22px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
-@media(max-width:760px){nav{display:none}}
+@media(max-width:760px){nav{display:none}}@media(max-width:380px){header .in{gap:10px}.logo{font-size:21px}}
 .hero{background:var(--green);color:#fbf6ec;padding:0 max(5vw,16px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,4vw,56px);align-items:end}
 .hero .txt{align-self:center;padding-block:40px}
@@ -108,7 +108,7 @@ footer{background:var(--green);color:#dfe6de;padding:28px max(5vw,16px)}footer .
 <div><h3>Adresse</h3><p>Rue des Rosiers, 75004 Paris</p></div>
 <div><h3>Réservation</h3><p>Tous les cours sont sur réservation uniquement, par message sur Instagram.</p></div>
 <div><h3>Sur place</h3><p>Tapis et serviettes sont fournis par le studio.</p></div></div>
-<a class="btn" href="../pilates/">Réserver un cours</a> <a class="btn" style="background:var(--green);color:#fff" href="../pilates/">Suivre sur Instagram</a></div></section>
+<div class="acts"><a class="btn" href="../pilates/">Réserver un cours</a><a class="btn" style="background:var(--green);color:#fff" href="../pilates/">Suivre sur Instagram</a></div></div></section>
 </main>
 <footer><div class="in"><span>Pilates De Le Marais, Paris</span><span>Myriam Sabbagh, fondatrice et propriétaire</span><a href="../pilates/"><bdi>@pilates.de.le.marais</bdi></a></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><h3 id="dt"></h3><p id="dw"></p><p id="dd"></p><div class="acts"><a class="btn" href="../pilates/">Réserver un cours</a><button id="x" type="button">Fermer</button></div></dialog>
